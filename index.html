@@ -411,6 +411,8 @@
             <div id="chat-quick-chips" class="px-3 py-2 border-t border-gold/20 bg-cream-card flex flex-wrap gap-1.5 shrink-0"></div>
             <div class="p-3 border-t border-gold/30 bg-cream-card shrink-0">
                 <div class="flex items-center gap-2">
+                    <input type="file" id="food-photo-input" accept="image/*" class="hidden" onchange="handleFoodPhoto(this)">
+                    <button onclick="document.getElementById('food-photo-input').click()" title="Распознать еду по фото" class="px-2.5 py-2.5 rounded-xl border border-gold/40 bg-white text-burgundy hover:bg-gold/10 text-sm shrink-0">📷</button>
                     <input id="chat-input" type="text" placeholder="Напиши сообщение или команду..." onkeydown="if(event.key==='Enter') sendChatMessage()" class="flex-1 min-w-0 rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-burgundy">
                     <button onclick="sendChatMessage()" class="p-2.5 rounded-xl bg-burgundy hover:bg-burgundy-light text-gold-light transition shrink-0">
                         <i data-lucide="send" class="w-4 h-4"></i>
@@ -539,7 +541,6 @@
         const TODAY = new Date();
         const TODAY_STR = TODAY.toISOString().split('T')[0];
 
-        // Exact 46 English words for the Intro Portal vortex
         const INTRO_WORDS = [
             'Self-Love', 'Studies', 'Growth', 'Books', 'English', 'Life', 'Letting Go', 'Yoga',
             'Pilates', 'Fitness', 'Meditation', 'Makeup', 'Fashion', 'Modeling', 'Design', 'Diploma',
@@ -598,7 +599,7 @@
         };
 
         const PERSONA_META = {
-            jacey: { name: 'Джейси', sub: 'Главная Надзирательница', avatar: '👑', chips: ['Добавь задачу купить кофе', 'Выпила воду', '+450 ккал салат', 'Потратила 300 на такси'] },
+            jacey: { name: 'Джейси', sub: 'Главная Надзирательница', avatar: '👑', chips: ['Добавь задачу купить кофе', 'Выпила воду', '+450 ккал салат', 'Потратила 101.22 на Persona'] },
             liya: { name: 'Лия', sub: 'Хогвартс • 4 курс • Книги', avatar: '🪄', chips: ['Как дела с Тео и Фредом?', 'Посоветуй книгу'] },
             hermione: { name: 'Гермиона', sub: 'Учёба & English', avatar: '📚', chips: ['Давай чутка легче', 'Подбери вебинар'] },
             art: { name: 'Арт-Директор', sub: 'Vogue & Haute Couture', avatar: '🎭', chips: ['Идея для съёмки', 'Оцени образ'] },
@@ -696,6 +697,7 @@
                 { id: 'g6', folder: 'Учёба', icon: '📚', steps: [{ id: 's11', text: 'Конспекты по вышке', done: false }, { id: 's12', text: 'Подготовка к сессии', done: false }] }
             ],
             kbju: { kcal: 1240, protein: 78, fat: 42, carbs: 132, targetKcal: 1800, water: 4, cokeZero: 1, steps: 6400 },
+            meals: [],
             skincare: [
                 { id: 'sk1', name: 'Фотоэпилятор IPL', intervalDays: 14, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 14) },
                 { id: 'sk2', name: 'Восковой шугаринг', intervalDays: 21, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 21) },
@@ -716,9 +718,10 @@
                 { id: 'b4', title: 'Джейн Эйр', author: 'Шарлотта Бронте', status: 'Прочитано', color: '#521120', notes: 'Сила духа.', spineImg: '' }
             ],
             emergencyGoal: 50000,
+            emergencyFund: 186.26,
             transactions: [
-                { id: 'f1', type: 'income', amount: 18500, category: 'Проект', date: TODAY_STR, note: 'Аванс' },
-                { id: 'f2', type: 'expense', amount: 650, category: 'Уход', date: TODAY_STR, note: 'Сыворотка' }
+                { id: 'f1', type: 'income', amount: 4013.75, category: 'Счет', date: TODAY_STR, note: 'Начальный остаток' },
+                { id: 'f2', type: 'expense', amount: 101.22, category: 'Подписка', date: TODAY_STR, note: 'Persona (+1% в подушку)' }
             ]
         };
 
@@ -734,6 +737,8 @@
                 const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
                 merged.lorePrompts = Object.assign(JSON.parse(JSON.stringify(DEFAULT_LORE)), parsed.lorePrompts || {});
                 merged.chats = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE.chats)), parsed.chats || {});
+                merged.meals = Array.isArray(parsed.meals) ? parsed.meals : [];
+                if (typeof parsed.emergencyFund !== 'number') merged.emergencyFund = DEFAULT_STATE.emergencyFund;
                 return merged;
             } catch (e) {
                 return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1249,7 +1254,7 @@
         function addGoalStep(gid) { const inp = document.getElementById('gs-' + gid); if (!inp.value.trim()) return; state.goals.find(x => x.id === gid)?.steps.push({ id: 's' + Date.now(), text: inp.value.trim(), done: false }); saveState(); renderMainContent(); }
 
         // ============================================================
-        // MODULE 6: HEALTH & KBCU
+        // MODULE 6: HEALTH & KBCU (+ MEAL HISTORY & PHOTO LOGGING)
         // ============================================================
         function renderHealth() {
             const k = state.kbju;
@@ -1280,6 +1285,29 @@
                     <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 text-center space-y-2"><div class="text-xl">🥤</div><div class="font-serif text-lg text-burgundy">Coke Zero: ${k.cokeZero} б.</div><button onclick="incHealth('cokeZero',1)" class="px-4 py-1.5 rounded-xl bg-espresso text-gold-light text-xs font-semibold">+1</button></div>
                     <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 text-center space-y-2"><div class="text-xl">👟</div><div class="font-serif text-lg text-burgundy">Шаги: ${k.steps}</div><button onclick="incHealth('steps',1000)" class="px-4 py-1.5 rounded-xl bg-gold text-espresso text-xs font-semibold">+1000</button></div>
                 </div>
+                <div class="bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-serif text-xl text-burgundy">История трапез</h3>
+                        <button onclick="document.getElementById('food-photo-input')?.click()" class="px-3 py-1.5 rounded-xl bg-burgundy text-gold-light text-xs font-medium hover:opacity-90">📷 Фото еды</button>
+                    </div>
+                    ${(state.meals || []).length === 0
+                        ? `<p class="text-xs text-espresso/60">Пока пусто. Нажми «📷 Фото еды» выше или в чате, чтобы загрузить фото — ИИ сам посчитает КБЖУ и запишет время.</p>`
+                        : `<div class="space-y-2">
+                            ${state.meals.map(m => `
+                                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-gold/25">
+                                    <div>
+                                        <div class="text-sm font-medium text-espresso">${m.name} <span class="text-xs text-espresso/50">(${m.grams} г)</span></div>
+                                        <div class="text-[11px] text-burgundy/80">${m.date} в ${m.time} • Б: ${m.protein}г • Ж: ${m.fat}г • У: ${m.carbs}г</div>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-sm font-semibold text-burgundy">+${m.kcal} ккал</span>
+                                        <button onclick="deleteMeal('${m.id}')" class="text-xs text-espresso/40 hover:text-rose-800" title="Удалить">✕</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>`
+                    }
+                </div>
             </div>`;
         }
         function addKbju() {
@@ -1288,6 +1316,18 @@
             state.kbju.fat += Number(document.getElementById('in-f').value || 0);
             state.kbju.carbs += Number(document.getElementById('in-c').value || 0);
             saveState(); renderMainContent();
+        }
+        function deleteMeal(id) {
+            const idx = (state.meals || []).findIndex(m => m.id === id);
+            if (idx === -1) return;
+            const m = state.meals[idx];
+            state.kbju.kcal = Math.max(0, (Number(state.kbju.kcal) || 0) - (Number(m.kcal) || 0));
+            state.kbju.protein = Math.max(0, (Number(state.kbju.protein) || 0) - (Number(m.protein) || 0));
+            state.kbju.fat = Math.max(0, (Number(state.kbju.fat) || 0) - (Number(m.fat) || 0));
+            state.kbju.carbs = Math.max(0, (Number(state.kbju.carbs) || 0) - (Number(m.carbs) || 0));
+            state.meals.splice(idx, 1);
+            saveState();
+            renderMainContent();
         }
         function incHealth(f, d) { state.kbju[f] = (state.kbju[f] || 0) + d; saveState(); renderMainContent(); }
         function resetKbju() { state.kbju = { kcal: 0, protein: 0, fat: 0, carbs: 0, targetKcal: 1800, water: 0, cokeZero: 0, steps: 0 }; saveState(); renderMainContent(); }
@@ -1467,9 +1507,7 @@
                     markCopied();
                     return;
                 }
-            } catch (e) {
-                // fallback below
-            }
+            } catch (e) {}
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(ta.value).then(markCopied).catch(() => showToast('Выдели текст и скопируй вручную.'));
             } else {
@@ -1535,33 +1573,35 @@
         function deleteEditingBook() { state.books = state.books.filter(x => x.id !== editingBookId); saveState(); closeBookModal(); renderMainContent(); }
 
         // ============================================================
-        // MODULE 10: FINANCE
+        // MODULE 10: FINANCE (With 1% Emergency Fund Rule)
         // ============================================================
         function renderFinance() {
-            const inc = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
-            const exp = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
-            const bal = inc - exp;
-            const pct = Math.min(100, Math.max(0, Math.round((bal / (state.emergencyGoal || 50000)) * 100)));
+            const inc = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
+            const exp = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
+            const bal = Number((inc - exp).toFixed(2));
+            const fund = Number((state.emergencyFund || 0).toFixed(2));
+            const goal = state.emergencyGoal || 50000;
+            const pct = Math.min(100, Math.max(0, Number(((fund / goal) * 100).toFixed(2))));
             return `<div class="space-y-5">
                 <div class="grid sm:grid-cols-3 gap-4">
-                    <div class="bg-espresso-lux text-gold-light border border-gold/40 rounded-2xl p-5"><div class="text-xs opacity-75">Баланс</div><div class="font-serif text-3xl mt-1">${bal} ₴</div></div>
-                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-5"><div class="text-xs text-espresso/60">Доходы</div><div class="font-serif text-3xl text-emerald-800 mt-1">+${inc} ₴</div></div>
-                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-5"><div class="text-xs text-espresso/60">Расходы</div><div class="font-serif text-3xl text-rose-900 mt-1">-${exp} ₴</div></div>
+                    <div class="bg-espresso-lux text-gold-light border border-gold/40 rounded-2xl p-5"><div class="text-xs opacity-75">Баланс</div><div class="font-serif text-3xl mt-1">${bal.toFixed(2)} ₴</div></div>
+                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-5"><div class="text-xs text-espresso/60">Доходы</div><div class="font-serif text-3xl text-emerald-800 mt-1">+${inc.toFixed(2)} ₴</div></div>
+                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-5"><div class="text-xs text-espresso/60">Расходы</div><div class="font-serif text-3xl text-rose-900 mt-1">-${exp.toFixed(2)} ₴</div></div>
                 </div>
                 <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 space-y-2">
-                    <div class="flex justify-between text-xs"><span class="font-semibold text-burgundy">Подушка безопасности (цель ${state.emergencyGoal} ₴)</span><span>${pct}%</span></div>
-                    <div class="w-full h-2.5 rounded-full bg-cream-dark overflow-hidden"><div class="h-full bg-gold" style="width:${pct}%"></div></div>
+                    <div class="flex justify-between text-xs"><span class="font-semibold text-burgundy">Подушка безопасности: ${fund.toFixed(2)} ₴ (цель ${goal} ₴)</span><span>${pct}%</span></div>
+                    <div class="w-full h-2.5 rounded-full bg-cream-dark overflow-hidden"><div class="h-full bg-gold" style="width:${Math.max(1, pct)}%"></div></div>
                 </div>
                 <div class="bg-cream-card border border-gold/35 rounded-2xl p-5 space-y-4">
                     <div class="grid sm:grid-cols-5 gap-2">
                         <select id="fin-type" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs"><option value="expense">Расход</option><option value="income">Доход</option></select>
-                        <input id="fin-amount" type="number" placeholder="Сумма" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
+                        <input id="fin-amount" type="number" step="0.01" placeholder="Сумма" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
                         <input id="fin-cat" type="text" placeholder="Категория" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
                         <input id="fin-note" type="text" placeholder="Заметка" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
                         <button onclick="addTransaction()" class="rounded-xl bg-burgundy text-gold-light text-xs font-semibold py-2">+</button>
                     </div>
                     <div class="divide-y divide-gold/20">
-                        ${state.transactions.slice().reverse().map(t => `<div class="py-2 flex justify-between text-xs"><span><b>${t.category}</b> ${t.note || ''}</span><span class="${t.type === 'income' ? 'text-emerald-800' : 'text-rose-900'} font-semibold">${t.type === 'income' ? '+' : '-'}${t.amount} ₴</span></div>`).join('')}
+                        ${state.transactions.slice().reverse().map(t => `<div class="py-2 flex justify-between text-xs"><span><b>${t.category}</b> ${t.note || ''}</span><span class="${t.type === 'income' ? 'text-emerald-800' : 'text-rose-900'} font-semibold">${t.type === 'income' ? '+' : '-'}${Number(t.amount).toFixed(2)} ₴</span></div>`).join('')}
                     </div>
                 </div>
             </div>`;
@@ -1570,14 +1610,17 @@
             const amount = Number(document.getElementById('fin-amount').value || 0); if (!amount) return;
             const type = document.getElementById('fin-type').value;
             state.transactions.push({ id: 'f' + Date.now(), type, amount, category: document.getElementById('fin-cat').value.trim() || 'Разное', note: document.getElementById('fin-note').value.trim(), date: TODAY_STR });
+            if (type === 'expense') {
+                state.emergencyFund = Number(((state.emergencyFund || 0) + amount * 0.01).toFixed(2));
+            }
             saveState(); renderMainContent();
             if (type === 'income') showToast('Джейси: «Опа, доход! ТЦ сегодня обходим стороной 😉»');
+            else showToast(`+1% (${(amount * 0.01).toFixed(2)} ₴) отправлено в подушку!`);
         }
 
         // ============================================================
         // COLLAPSIBLE TELEGRAM-STYLE CHAT (6 AI ADVISORS)
         // ============================================================
-      // COLLAPSIBLE TELEGRAM-STYLE CHAT (6 AI ADVISORS)
         function openChatDrawer(p) { if (p) state.activePersona = p; saveState(); renderChatPanel(); document.getElementById('chat-drawer').classList.remove('translate-x-full'); }
         function closeChatDrawer() { document.getElementById('chat-drawer').classList.add('translate-x-full'); }
         function switchPersona(p) { state.activePersona = p; saveState(); renderChatPanel(); }
@@ -1591,11 +1634,96 @@
                 btn.className = k === p ? 'py-1.5 px-2 rounded-xl text-[11px] font-semibold border border-gold bg-gold text-espresso' : 'py-1.5 px-2 rounded-xl text-[11px] font-medium border border-gold/30 bg-white/5 text-cream/80';
             });
             const box = document.getElementById('chat-messages');
-            box.innerHTML = (state.chats[p] || []).map(m => `<div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}"><div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs ${m.role === 'user' ? 'bg-burgundy text-gold-light' : 'bg-white border border-gold/30 text-espresso'}">${m.text}</div></div>`).join('');
+            box.innerHTML = (state.chats[p] || []).map(m => `<div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}"><div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs whitespace-pre-wrap ${m.role === 'user' ? 'bg-burgundy text-gold-light' : 'bg-white border border-gold/30 text-espresso'}">${m.text}</div></div>`).join('');
             box.scrollTop = box.scrollHeight;
             document.getElementById('chat-quick-chips').innerHTML = (meta.chips || []).map(c => `<button onclick="document.getElementById('chat-input').value='${c}'; sendChatMessage();" class="px-2.5 py-1 rounded-full bg-white border border-gold/40 text-[11px] text-burgundy">${c}</button>`).join('');
         }
         function clearCurrentChat() { state.chats[state.activePersona] = []; saveState(); renderChatPanel(); }
+
+        async function handleFoodPhoto(input) {
+            const file = input.files?.[0];
+            if (!file) return;
+            input.value = '';
+
+            const apiKey = (localStorage.getItem('geminiApiKey') || state.apiKey || '').trim();
+            if (!apiKey) {
+                showToast('Сначала добавь Gemini API Key в «API & Бэкап»!');
+                return;
+            }
+
+            const p = state.activePersona || 'jacey';
+            state.chats[p] = state.chats[p] || [];
+            state.chats[p].push({ role: 'user', text: '📷 Отправила фото еды на разбор...' });
+            renderChatPanel();
+
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    const base64Data = reader.result.split(',')[1];
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{
+                                parts: [
+                                    {
+                                        text: `Ты диетолог-аналитик. Посмотри на фото еды и оцени её максимально точно.
+Верни ответ СТРОГО в формате JSON без маркдауна и лишнего текста:
+{"name":"Название блюда","grams":250,"kcal":320,"protein":18,"fat":12,"carbs":35,"comment":"Короткий комментарий 1 предложение"}`
+                                    },
+                                    { inlineData: { mimeType: file.type || 'image/jpeg', data: base64Data } }
+                                ]
+                            }],
+                            generationConfig: { maxOutputTokens: 512, temperature: 0.2 }
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+
+                    const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                    const jsonMatch = raw.match(/\{[\s\S]*\}/);
+                    if (!jsonMatch) throw new Error('Не удалось распознать ответ: ' + raw);
+                    const meal = JSON.parse(jsonMatch[0]);
+
+                    const now = new Date();
+                    const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+                    state.meals = state.meals || [];
+                    state.meals.unshift({
+                        id: 'm' + Date.now(),
+                        date: TODAY_STR,
+                        time: timeStr,
+                        name: meal.name || 'Блюдо',
+                        grams: Number(meal.grams) || 0,
+                        kcal: Number(meal.kcal) || 0,
+                        protein: Number(meal.protein) || 0,
+                        fat: Number(meal.fat) || 0,
+                        carbs: Number(meal.carbs) || 0
+                    });
+
+                    state.kbju.kcal = (Number(state.kbju.kcal) || 0) + (Number(meal.kcal) || 0);
+                    state.kbju.protein = (Number(state.kbju.protein) || 0) + (Number(meal.protein) || 0);
+                    state.kbju.fat = (Number(state.kbju.fat) || 0) + (Number(meal.fat) || 0);
+                    state.kbju.carbs = (Number(state.kbju.carbs) || 0) + (Number(meal.carbs) || 0);
+
+                    saveState();
+                    if (typeof renderMainContent === 'function') renderMainContent();
+
+                    const reply = `🍽 ${meal.name} (~${meal.grams} г) в ${timeStr}\n+${meal.kcal} ккал • Б: ${meal.protein}г • Ж: ${meal.fat}г • У: ${meal.carbs}г\n${meal.comment || ''}`;
+                    state.chats[p].push({ role: 'ai', text: reply });
+                    saveState();
+                    renderChatPanel();
+                } catch (err) {
+                    console.error('Food photo error:', err);
+                    state.chats[p].push({ role: 'ai', text: `⚠️ Не получилось разобрать фото: ${err.message}` });
+                    saveState();
+                    renderChatPanel();
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
         async function sendChatMessage() {
             const inp = document.getElementById('chat-input'), text = inp.value.trim(); if (!text) return;
             const p = state.activePersona;
@@ -1622,12 +1750,12 @@
                           : 'Все цифры под контролем. Для живого анализа добавь API-ключ.';
                 } else {
                     const loreMap = {
-                        jacey: state.lore?.jacey || 'Ты Джейси — дерзкая, умная, всевидящая главная надзирательница и зеркало Маргариты. Отвечай живо, с юмором и по делу на русском.',
-                        liya: state.lore?.liya || 'Ты Лия (Ли) — 19 лет, 4 курс, язвительная аристократка-сплетница из Хогвартса (круг: Тео, Фред, Джордж, Джинни, Пэнси, Драко, Блейз, Гермиона).',
-                        hermione: state.lore?.hermione || 'Ты Гермиона (Герми) — умная наставница по учёбе. Объясняй понятно, добавляй естественные английские фразы.',
-                        art: state.lore?.art || 'Ты Арт-Директор уровня Vogue и Haute Couture. Отвечай эстетично, дерзко и требовательно.',
-                        beauty: state.lore?.beauty || 'Ты сдержанный профи бьюти-мастер по уходу за кожей и циклу процедур.',
-                        fin: state.lore?.fin || 'Ты холодный, аналитический финансовый директор.'
+                        jacey: state.lorePrompts?.jacey || DEFAULT_LORE.jacey,
+                        liya: state.lorePrompts?.liya || DEFAULT_LORE.liya,
+                        hermione: state.lorePrompts?.hermione || DEFAULT_LORE.hermione,
+                        art: state.lorePrompts?.art || DEFAULT_LORE.art,
+                        beauty: state.lorePrompts?.beauty || DEFAULT_LORE.beauty,
+                        cfo: state.lorePrompts?.cfo || DEFAULT_LORE.cfo
                     };
                     const history = (state.chats[p] || []).slice(-8).map(m => ({
                         role: m.role === 'user' ? 'user' : 'model',
@@ -1702,6 +1830,7 @@
             }
             state.chats[p].push({ role: 'ai', text: reply }); saveState(); renderChatPanel();
         }
+
         // ============================================================
         // SETTINGS, PERSONA LORE EDITOR & JSON BACKUP
         // ============================================================
