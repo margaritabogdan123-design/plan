@@ -1577,6 +1577,7 @@
         // ============================================================
         // COLLAPSIBLE TELEGRAM-STYLE CHAT (6 AI ADVISORS)
         // ============================================================
+      // COLLAPSIBLE TELEGRAM-STYLE CHAT (6 AI ADVISORS)
         function openChatDrawer(p) { if (p) state.activePersona = p; saveState(); renderChatPanel(); document.getElementById('chat-drawer').classList.remove('translate-x-full'); }
         function closeChatDrawer() { document.getElementById('chat-drawer').classList.add('translate-x-full'); }
         function switchPersona(p) { state.activePersona = p; saveState(); renderChatPanel(); }
@@ -1605,14 +1606,12 @@
             if (p === 'jacey') {
                 if (/вод[уаы]/.test(low)) { state.kbju.water++; saveState(); renderMainContent(); reply = 'Плюсанула +1 стакан воды! 💧'; }
                 else if (low.match(/(\d{2,4})\s*ккал/)) { const n = Number(low.match(/(\d{2,4})\s*ккал/)[1]); state.kbju.kcal += n; saveState(); renderMainContent(); reply = `Записала +${n} ккал.`; }
-                else if (low.match(/(?:потратила|расход)\s*(\d+)/)) { const n = Number(low.match(/(?:потратила|расход)\s*(\d+)/)[1]); state.transactions.push({ id: 'f' + Date.now(), type: 'expense', amount: n, category: 'Чат', date: TODAY_STR }); saveState(); renderMainContent(); reply = `Записала расход -${n} ₴.`; }
-                else if (low.match(/(?:доход|пришло|получила)\s*(\d+)/)) { const n = Number(low.match(/(?:доход|пришло|получила)\s*(\d+)/)[1]); state.transactions.push({ id: 'f' + Date.now(), type: 'income', amount: n, category: 'Чат', date: TODAY_STR }); saveState(); renderMainContent(); reply = `Опа, +${n} ₴! Смотри аккуратнее, ТЦ обходи стороной, а то я тебя знаю)`; }
                 else if (text.match(/(?:добавь задачу|задача)\s+(.+)/i)) { const t = text.match(/(?:добавь задачу|задача)\s+(.+)/i)[1]; state.tasks.push({ id: 't' + Date.now(), date: TODAY_STR, slot: 'afternoon', title: t, done: false }); saveState(); renderMainContent(); reply = `Добавила задачу «${t}»!`; }
             } else if (p === 'hermione') {
                 if (/легче|проще/.test(low)) reply = 'Fair enough! Представь, что это просто как в жизни: разбиваешь большую штуку на маленькие понятные шаги и смотришь на одном живом примере. Если всё ещё туман — могу скинуть YouTube-вебинар (он на английском, заодно подтянешь свой spoken English) и попросить Джейси поставить его в календарь.';
                 else if (/вебинар|ютуб|youtube/.test(low)) reply = 'Long story short — я нашла классный YouTube-вебинар по этой теме. Он на английском, но honestly, заодно отлично прокачаешь свой английский. На какую дату и время тебе удобно его послушать? Я сразу передам Джейси!';
             }
-          if (!reply) {
+            if (!reply) {
                 const apiKey = (localStorage.getItem('geminiApiKey') || state.apiKey || '').trim();
                 if (!apiKey) {
                     reply = p === 'jacey' ? (state.energyToday < 40 ? 'Я рядом, не перегружай себя сегодня 🤍' : 'Принято, королева! Добавь Gemini API Key в «API & Бэкап», чтобы я отвечала вживую.')
@@ -1634,18 +1633,66 @@
                         role: m.role === 'user' ? 'user' : 'model',
                         parts: [{ text: m.text }]
                     }));
+                    const currentBalance = (state.transactions || []).reduce((sum, t) => t.type === 'income' ? sum + Number(t.amount) : sum - Number(t.amount), 0);
+                    const currentFund = Number(state.emergencyFund || 0);
+
+                    const systemPrompt = (loreMap[p] || loreMap.jacey) + `
+Ты имеешь ПРЯМОЙ ДОСТУП к базе данных «Цифрового Штаба» Маргариты.
+Текущий срез финансов:
+- Баланс на основном счету: ${currentBalance.toFixed(2)} грн
+- Подушка безопасности: ${currentFund.toFixed(2)} грн (цель: ${state.emergencyGoal} грн)
+- Правило: с каждого расхода автоматически 1% уходит в подушку безопасности.
+
+Если пользователь просит записать расход или доход, ИЛИ обновить баланс/подушку, ОБЯЗАТЕЛЬНО добавь в самом конце своего ответа ровно одну строку формата:
+- Для расхода: [[ACTION:{"op":"add_tx","type":"expense","amount":101.22,"category":"Подписка","note":"Persona"}]]
+- Для дохода: [[ACTION:{"op":"add_tx","type":"income","amount":500,"category":"Проект","note":"Оплата"}]]
+- Если пользователь называет ТОЧНЫЙ остаток на счету и/или подушке: [[ACTION:{"op":"set_balances","balance":3912.53,"fund":186.26}]]
+Не объясняй пользователю этот тег, просто отвечай в своём характере.`;
+
                     try {
                         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
-                                systemInstruction: { parts: [{ text: loreMap[p] || loreMap.jacey }] },
+                                systemInstruction: { parts: [{ text: systemPrompt }] },
                                 contents: history
                             })
                         });
                         const data = await res.json();
                         if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
                         reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Хм, пустой ответ от Gemini.';
+
+                        const actionMatch = reply.match(/\[\[ACTION:(\{.*?\})\]\]/);
+                        if (actionMatch) {
+                            try {
+                                const act = JSON.parse(actionMatch[1]);
+                                if (act.op === 'add_tx' && act.amount > 0) {
+                                    state.transactions.unshift({
+                                        id: 'f' + Date.now(),
+                                        type: act.type === 'income' ? 'income' : 'expense',
+                                        amount: Number(act.amount),
+                                        category: act.category || 'Чат',
+                                        date: TODAY_STR,
+                                        note: act.note || ''
+                                    });
+                                    if (act.type === 'expense') {
+                                        state.emergencyFund = Number(((state.emergencyFund || 0) + Number(act.amount) * 0.01).toFixed(2));
+                                    }
+                                } else if (act.op === 'set_balances') {
+                                    if (typeof act.fund === 'number') state.emergencyFund = Number(act.fund.toFixed(2));
+                                    if (typeof act.balance === 'number') {
+                                        state.transactions = [
+                                            { id: 'f' + Date.now(), type: 'income', amount: Number(act.balance), category: 'Счет', date: TODAY_STR, note: 'Синхронизация с Джейси' }
+                                        ];
+                                    }
+                                }
+                                saveState();
+                                if (typeof renderMainContent === 'function') renderMainContent();
+                            } catch (e) {
+                                console.error('Action parse error:', e);
+                            }
+                            reply = reply.replace(/\[\[ACTION:\{.*?\}\]\]/g, '').trim();
+                        }
                     } catch (err) {
                         console.error('Gemini API error:', err);
                         reply = `⚠️ Ошибка API: ${err.message}`;
@@ -1654,7 +1701,6 @@
             }
             state.chats[p].push({ role: 'ai', text: reply }); saveState(); renderChatPanel();
         }
-
         // ============================================================
         // SETTINGS, PERSONA LORE EDITOR & JSON BACKUP
         // ============================================================
