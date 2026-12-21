@@ -1643,11 +1643,11 @@
 - Подушка безопасности: ${currentFund.toFixed(2)} грн (цель: ${state.emergencyGoal} грн)
 - Правило: с каждого расхода автоматически 1% уходит в подушку безопасности.
 
-Если пользователь просит записать расход или доход, ИЛИ обновить баланс/подушку, ОБЯЗАТЕЛЬНО добавь в самом конце своего ответа ровно одну строку формата:
-- Для расхода: [[ACTION:{"op":"add_tx","type":"expense","amount":101.22,"category":"Подписка","note":"Persona"}]]
-- Для дохода: [[ACTION:{"op":"add_tx","type":"income","amount":500,"category":"Проект","note":"Оплата"}]]
-- Если пользователь называет ТОЧНЫЙ остаток на счету и/или подушке: [[ACTION:{"op":"set_balances","balance":3912.53,"fund":186.26}]]
-Не объясняй пользователю этот тег, просто отвечай в своём характере.`;
+Если пользователь просит записать расход/доход ИЛИ обновить баланс/подушку, ОБЯЗАТЕЛЬНО начни свой ответ с одной технической строки (ровно в таком формате):
+- Расход: [[ACTION:{"op":"add_tx","type":"expense","amount":101.22,"category":"Подписка","note":"Persona"}]]
+- Доход: [[ACTION:{"op":"add_tx","type":"income","amount":500,"category":"Проект","note":"Оплата"}]]
+- Точный остаток и подушка: [[ACTION:{"op":"set_balances","balance":3912.53,"fund":186.26}]]
+Сразу после этой строки отвечай коротко (2–3 предложения) в своём характере.`;
 
                     try {
                         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
@@ -1655,7 +1655,8 @@
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
                                 systemInstruction: { parts: [{ text: systemPrompt }] },
-                                contents: history
+                                contents: history,
+                                generationConfig: { maxOutputTokens: 1024, temperature: 0.7 }
                             })
                         });
                         const data = await res.json();
