@@ -1612,13 +1612,45 @@
                 if (/легче|проще/.test(low)) reply = 'Fair enough! Представь, что это просто как в жизни: разбиваешь большую штуку на маленькие понятные шаги и смотришь на одном живом примере. Если всё ещё туман — могу скинуть YouTube-вебинар (он на английском, заодно подтянешь свой spoken English) и попросить Джейси поставить его в календарь.';
                 else if (/вебинар|ютуб|youtube/.test(low)) reply = 'Long story short — я нашла классный YouTube-вебинар по этой теме. Он на английском, но honestly, заодно отлично прокачаешь свой английский. На какую дату и время тебе удобно его послушать? Я сразу передам Джейси!';
             }
-            if (!reply) {
-                reply = p === 'jacey' ? (state.energyToday < 40 ? 'Я рядом, не перегружай себя сегодня 🤍' : 'Принято, королева! Я всё контролирую.')
-                      : p === 'liya' ? 'Ох, ну конечно. Тео с Фредом и Джорджем бы точно заценили. А теперь пошли на книжную полку.'
-                      : p === 'hermione' ? 'By the way, хороший вопрос! Если нужно ещё проще — так и напиши «давай чутка легче».'
-                      : p === 'art' ? 'Браво! Либо уровень Vogue, либо никак. Крути 5 свежих тем в «Моде & Коллаже».'
-                      : p === 'beauty' ? `Ближайшая процедура: ${state.skincare[0]?.name} (${state.skincare[0]?.nextDue}).`
-                      : 'Все цифры под контролем. Держим курс на финансовую подушку.';
+          if (!reply) {
+                const apiKey = (localStorage.getItem('geminiApiKey') || state.apiKey || '').trim();
+                if (!apiKey) {
+                    reply = p === 'jacey' ? (state.energyToday < 40 ? 'Я рядом, не перегружай себя сегодня 🤍' : 'Принято, королева! Добавь Gemini API Key в «API & Бэкап», чтобы я отвечала вживую.')
+                          : p === 'liya' ? 'Ох, ну конечно. Вставь ключ API в настройках — тогда и посплетничаем.'
+                          : p === 'hermione' ? 'By the way, чтобы я могла отвечать развёрнуто, добавь свой API-ключ в «API & Бэкап».'
+                          : p === 'art' ? 'Браво! Для живой критики уровня Vogue добавь API-ключ в «API & Бэкап».'
+                          : p === 'beauty' ? `Ближайшая процедура: ${state.skincare[0]?.name} (${state.skincare[0]?.nextDue}).`
+                          : 'Все цифры под контролем. Для живого анализа добавь API-ключ.';
+                } else {
+                    const loreMap = {
+                        jacey: state.lore?.jacey || 'Ты Джейси — дерзкая, умная, всевидящая главная надзирательница и зеркало Маргариты. Отвечай живо, с юмором и по делу на русском.',
+                        liya: state.lore?.liya || 'Ты Лия (Ли) — 19 лет, 4 курс, язвительная аристократка-сплетница из Хогвартса (круг: Тео, Фред, Джордж, Джинни, Пэнси, Драко, Блейз, Гермиона).',
+                        hermione: state.lore?.hermione || 'Ты Гермиона (Герми) — умная наставница по учёбе. Объясняй понятно, добавляй естественные английские фразы.',
+                        art: state.lore?.art || 'Ты Арт-Директор уровня Vogue и Haute Couture. Отвечай эстетично, дерзко и требовательно.',
+                        beauty: state.lore?.beauty || 'Ты сдержанный профи бьюти-мастер по уходу за кожей и циклу процедур.',
+                        fin: state.lore?.fin || 'Ты холодный, аналитический финансовый директор.'
+                    };
+                    const history = (state.chats[p] || []).slice(-8).map(m => ({
+                        role: m.role === 'user' ? 'user' : 'model',
+                        parts: [{ text: m.text }]
+                    }));
+                    try {
+                        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                systemInstruction: { parts: [{ text: loreMap[p] || loreMap.jacey }] },
+                                contents: history
+                            })
+                        });
+                        const data = await res.json();
+                        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+                        reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Хм, пустой ответ от Gemini.';
+                    } catch (err) {
+                        console.error('Gemini API error:', err);
+                        reply = `⚠️ Ошибка API: ${err.message}`;
+                    }
+                }
             }
             state.chats[p].push({ role: 'ai', text: reply }); saveState(); renderChatPanel();
         }
