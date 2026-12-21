@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровой Штаб — V12 | Old Money Planner</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html2canvas for Moodboard PNG export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: 'var(--c-burgundy)',
+                        'burgundy-light': 'var(--c-burgundy-light)',
+                        espresso: 'var(--c-espresso)',
+                        'espresso-lux': 'var(--c-espresso-lux)',
+                        'espresso-soft': 'var(--c-espresso-soft)',
+                        cream: 'var(--c-cream)',
+                        'cream-card': 'var(--c-cream-card)',
+                        'cream-dark': 'var(--c-cream-dark)',
+                        gold: 'var(--c-gold)',
+                        'gold-light': 'var(--c-gold-light)',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        gothic: ['"UnifrakturMaguntia"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ============================================================
+           THEME VARIABLES (4 Luxury Palettes)
+           ============================================================ */
+        :root, [data-theme="old-money"] {
+            --c-burgundy: #3A0A14;
+            --c-burgundy-light: #541220;
+            --c-espresso: #1C1210;
+            --c-espresso-lux: #180E0D;
+            --c-espresso-soft: #2C1E1B;
+            --c-cream: #F6F1E7;
+            --c-cream-card: #FAF6EE;
+            --c-cream-dark: #E9DFCE;
+            --c-gold: #C5A059;
+            --c-gold-light: #E3C789;
+        }
+        [data-theme="burgundy-noir"] {
+            --c-burgundy: #5E1122;
+            --c-burgundy-light: #7A182D;
+            --c-espresso: #140D0E;
+            --c-espresso-lux: #0F090A;
+            --c-espresso-soft: #261619;
+            --c-cream: #EDE4DF;
+            --c-cream-card: #F5EFEA;
+            --c-cream-dark: #DFD1C9;
+            --c-gold: #D4AF37;
+            --c-gold-light: #F0D67B;
+        }
+        [data-theme="espresso-velvet"] {
+            --c-burgundy: #4A2E20;
+            --c-burgundy-light: #633E2C;
+            --c-espresso: #191310;
+            --c-espresso-lux: #120D0A;
+            --c-espresso-soft: #2C211C;
+            --c-cream: #F3EDE2;
+            --c-cream-card: #F9F5EE;
+            --c-cream-dark: #E3D8C5;
+            --c-gold: #B89352;
+            --c-gold-light: #DCC089;
+        }
+        [data-theme="rose-dusk"] {
+            --c-burgundy: #5E2B3E;
+            --c-burgundy-light: #783951;
+            --c-espresso: #26181E;
+            --c-espresso-lux: #1D1116;
+            --c-espresso-soft: #38232C;
+            --c-cream: #F7F0F2;
+            --c-cream-card: #FCF8F9;
+            --c-cream-dark: #EADCE1;
+            --c-gold: #C89B7B;
+            --c-gold-light: #E8C5AA;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--c-cream);
+            color: var(--c-espresso);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .luxury-pattern {
+            background-image: radial-gradient(rgba(197, 160, 89, 0.09) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(197, 160, 89, 0.45); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(58, 10, 20, 0.55); }
+
+        input[type="range"].gold-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--c-cream-dark);
+            outline: none;
+        }
+        input[type="range"].gold-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--c-burgundy);
+            border: 2px solid var(--c-gold);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+        }
+
+        /* INTRO PORTAL */
+        #intro-overlay {
+            background: radial-gradient(circle at center, #3A0A14 0%, #1D0B0E 48%, #0E0707 100%);
+            transition: opacity 0.45s ease;
+        }
+        .intro-wheel-wedge {
+            cursor: pointer;
+            transition: fill 0.2s ease;
+        }
+        .intro-wheel-wedge:hover {
+            fill: rgba(197, 160, 89, 0.28);
+        }
+        @keyframes fadeUpIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-fade-up { animation: fadeUpIn 0.65s ease forwards; }
+
+        /* MOODBOARD STUDIO */
+        .mb-board {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            touch-action: none;
+        }
+        .mb-item {
+            position: absolute;
+            cursor: move;
+            transform-origin: center center;
+        }
+        .mb-item.selected {
+            outline: 2px dashed var(--c-gold);
+            outline-offset: 2px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+        }
+        .mb-resize-handle {
+            position: absolute;
+            right: -8px;
+            bottom: -8px;
+            width: 18px;
+            height: 18px;
+            background: var(--c-burgundy);
+            color: var(--c-gold-light);
+            border: 1.5px solid var(--c-gold);
+            border-radius: 4px;
+            font-size: 10px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: nwse-resize;
+            z-index: 99;
+        }
+        .mb-item.selected .mb-resize-handle { display: flex; }
+
+        /* WOODEN BOOKSHELF */
+        .wood-shelf-container {
+            background: linear-gradient(180deg, #2A1914 0%, #1C100D 100%);
+            border: 2px solid #6B4A2B;
+            box-shadow: inset 0 12px 28px rgba(0,0,0,0.65), 0 8px 20px rgba(0,0,0,0.18);
+        }
+        .wood-plank {
+            height: 18px;
+            background: linear-gradient(180deg, #7C5634 0%, #4E341D 60%, #342010 100%);
+            border-top: 1px solid rgba(227, 199, 137, 0.35);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.45);
+        }
+        .book-spine {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+        .book-spine:hover { transform: translateY(-10px); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ============================================================
+         1. INTRO PORTAL OVERLAY (46-Word Vortex + 6-Wedge Wheel)
+         ============================================================ -->
+    <div id="intro-overlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-4 text-cream overflow-hidden">
+        <canvas id="intro-vortex-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+        <button id="intro-skip-btn" onclick="showIntroPhase2()" class="absolute top-5 right-5 z-20 px-3.5 py-1.5 rounded-full border border-gold/45 bg-black/30 hover:bg-white/10 text-[11px] uppercase tracking-widest text-gold-light transition">
+            Пропустить →
+        </button>
+
+        <div id="intro-phase2" class="relative z-10 hidden flex-col items-center text-center max-w-xl w-full animate-fade-up">
+            <div class="relative w-[270px] h-[270px] sm:w-[320px] sm:h-[320px] mb-5">
+                <svg viewBox="0 0 300 300" class="w-full h-full drop-shadow-[0_0_28px_rgba(197,160,89,0.35)]">
+                    <defs>
+                        <radialGradient id="wheelGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#C5A059" stop-opacity="0.28"/>
+                            <stop offset="70%" stop-color="#3A0A14" stop-opacity="0.5"/>
+                            <stop offset="100%" stop-color="#180E0D" stop-opacity="0.85"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="150" cy="150" r="142" fill="url(#wheelGlow)" stroke="#C5A059" stroke-width="1.5"/>
+                    <circle cx="150" cy="150" r="148" fill="none" stroke="#E3C789" stroke-opacity="0.3" stroke-width="1"/>
+                    <g id="intro-wheel-segments"></g>
+                    <circle cx="150" cy="150" r="34" fill="#180E0D" stroke="#C5A059" stroke-width="1.5"/>
+                    <text x="150" y="150" text-anchor="middle" dominant-baseline="middle" fill="#E3C789" font-family="Playfair Display, serif" font-size="13" font-weight="600">HQ</text>
+                </svg>
+            </div>
+
+            <div class="text-[11px] uppercase tracking-[0.35em] text-gold-light/90 mb-1.5">Проект Я · Цифровой Штаб V12</div>
+            <h1 class="font-serif text-2xl sm:text-3xl text-cream leading-snug mb-2">
+                Ты — автор, архитектор и <span class="italic text-gold-light">главный проект</span> своей жизни.
+            </h1>
+            <p class="text-xs sm:text-sm text-cream/70 max-w-md mb-6">
+                Всё, что живёт в твоей голове — задачи, цели, привычки, уход, финансы, книги и эстетика — обретает здесь свой порядок.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="enterHQ()" class="px-6 py-2.5 rounded-full bg-gold hover:bg-gold-light text-espresso text-sm font-semibold shadow-lg transition">
+                    Войти в Штаб
+                </button>
+                <button onclick="openSetupWizard()" class="px-5 py-2.5 rounded-full border border-gold/55 bg-white/10 hover:bg-white/20 text-gold-light text-sm font-medium transition">
+                    Выбрать тему
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         2. THEME SWITCHER MODAL (4 Luxury Themes)
+         ============================================================ -->
+    <div id="setup-modal" class="fixed inset-0 z-[110] bg-black/70 hidden items-center justify-center p-4">
+        <div class="bg-cream-card border border-gold/50 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden text-espresso">
+            <div class="bg-espresso-lux text-cream px-5 py-4 border-b border-gold/30 flex items-center justify-between">
+                <h3 class="font-serif text-xl text-gold-light">Выбери свою эстетику</h3>
+                <button onclick="closeSetupWizard()" class="p-1 rounded-lg hover:bg-white/10 text-cream/75">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-5">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="applyTheme('old-money')" class="p-3 rounded-xl border border-gold/40 bg-white hover:border-burgundy text-left transition">
+                        <div class="flex gap-1 mb-1.5"><span class="w-4 h-4 rounded-full bg-[#3A0A14]"></span><span class="w-4 h-4 rounded-full bg-[#C5A059]"></span><span class="w-4 h-4 rounded-full bg-[#F6F1E7] border"></span></div>
+                        <div class="text-xs font-semibold">Old Money Cream</div>
+                    </button>
+                    <button onclick="applyTheme('burgundy-noir')" class="p-3 rounded-xl border border-gold/40 bg-white hover:border-burgundy text-left transition">
+                        <div class="flex gap-1 mb-1.5"><span class="w-4 h-4 rounded-full bg-[#5E1122]"></span><span class="w-4 h-4 rounded-full bg-[#D4AF37]"></span><span class="w-4 h-4 rounded-full bg-[#140D0E]"></span></div>
+                        <div class="text-xs font-semibold">Burgundy Noir</div>
+                    </button>
+                    <button onclick="applyTheme('espresso-velvet')" class="p-3 rounded-xl border border-gold/40 bg-white hover:border-burgundy text-left transition">
+                        <div class="flex gap-1 mb-1.5"><span class="w-4 h-4 rounded-full bg-[#4A2E20]"></span><span class="w-4 h-4 rounded-full bg-[#B89352]"></span><span class="w-4 h-4 rounded-full bg-[#F3EDE2] border"></span></div>
+                        <div class="text-xs font-semibold">Espresso Velvet</div>
+                    </button>
+                    <button onclick="applyTheme('rose-dusk')" class="p-3 rounded-xl border border-gold/40 bg-white hover:border-burgundy text-left transition">
+                        <div class="flex gap-1 mb-1.5"><span class="w-4 h-4 rounded-full bg-[#5E2B3E]"></span><span class="w-4 h-4 rounded-full bg-[#C89B7B]"></span><span class="w-4 h-4 rounded-full bg-[#F7F0F2] border"></span></div>
+                        <div class="text-xs font-semibold">Rose Quartz Dusk</div>
+                    </button>
+                </div>
+                <div class="flex justify-end gap-2 pt-2 border-t border-gold/25">
+                    <button onclick="closeSetupWizard(); enterHQ();" class="px-5 py-2 rounded-xl bg-burgundy text-gold-light text-xs font-semibold hover:bg-burgundy-light">Готово</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         TOP HEADER
+         ============================================================ -->
+    <header class="h-[64px] shrink-0 bg-espresso-lux text-cream border-b border-gold/40 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30 luxury-pattern">
+        <div class="flex items-center gap-3 min-w-0">
+            <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-xl border border-gold/40 text-gold-light hover:bg-white/10 transition">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div class="w-9 h-9 rounded-full bg-burgundy border border-gold/70 flex items-center justify-center font-serif font-bold text-gold-light text-sm shrink-0">HQ</div>
+            <div class="min-w-0">
+                <h1 class="font-serif text-lg sm:text-xl tracking-wide text-gold-light leading-tight truncate">Цифровой Штаб</h1>
+                <p id="header-date" class="text-[10px] uppercase tracking-[0.22em] text-cream/65 truncate">Old Money HQ • V12</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button onclick="replayIntro()" class="px-3 py-1.5 rounded-xl border border-gold/40 bg-white/5 hover:bg-white/15 text-gold-light text-xs font-medium flex items-center gap-1 transition">
+                <span>✦ Интро</span>
+            </button>
+            <button onclick="openSetupWizard()" class="hidden sm:flex px-3 py-1.5 rounded-xl border border-gold/40 bg-white/5 hover:bg-white/15 text-cream text-xs font-medium items-center gap-1.5 transition">
+                <i data-lucide="palette" class="w-3.5 h-3.5 text-gold-light"></i> Тема
+            </button>
+            <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-xl border border-gold/40 bg-burgundy hover:bg-burgundy-light text-gold-light text-xs font-medium flex items-center gap-1.5 transition">
+                <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">API & Бэкап</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         MAIN LAYOUT: LEFT NAV + CENTER + RIGHT TELEGRAM RAIL (6 AI)
+         ============================================================ -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+
+        <!-- LEFT NAVIGATION SIDEBAR -->
+        <aside id="left-nav" class="fixed lg:sticky top-[64px] left-0 z-30 lg:z-10 w-[230px] shrink-0 h-[calc(100vh-64px)] bg-espresso-lux text-cream border-r border-gold/30 flex flex-col justify-between py-4 px-3 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 luxury-pattern overflow-y-auto">
+            <nav id="nav-links" class="space-y-1"></nav>
+            <div class="mt-6 space-y-2">
+                <button onclick="replayIntro()" class="w-full py-2 rounded-xl border border-gold/35 bg-white/5 hover:bg-white/15 text-gold-light text-xs font-medium transition">✦ Интро-портал</button>
+                <div class="p-3 rounded-xl border border-gold/25 bg-white/5 text-[11px] text-cream/70 space-y-1">
+                    <div class="flex items-center justify-between text-gold-light font-semibold">
+                        <span>Статус API</span>
+                        <span id="sidebar-api-status" class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">Локально</span>
+                    </div>
+                    <p class="leading-snug">Данные в localStorage. Делай JSON-бэкап в настройках.</p>
+                </div>
+            </div>
+        </aside>
+
+        <div id="nav-backdrop" onclick="toggleMobileNav()" class="fixed inset-0 bg-black/50 z-20 hidden lg:hidden"></div>
+
+        <!-- CENTER WORKSPACE -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 overflow-y-auto">
+            <div id="main-content" class="max-w-6xl mx-auto"></div>
+        </main>
+
+        <!-- RIGHT TELEGRAM-STYLE CHAT RAIL (~72px collapsed, 6 AI Advisors) -->
+        <aside id="chat-rail" class="w-full lg:w-[74px] shrink-0 bg-espresso-lux text-cream border-t lg:border-t-0 lg:border-l border-gold/35 flex lg:flex-col items-center justify-around lg:justify-start py-2 lg:py-3 gap-0.5 lg:gap-2.5 luxury-pattern lg:h-[calc(100vh-64px)] lg:sticky lg:top-[64px] z-20 overflow-x-auto lg:overflow-y-auto">
+            <button onclick="openChatDrawer('jacey')" class="flex flex-col items-center gap-0.5 p-1.5 rounded-xl hover:bg-white/10 transition group relative shrink-0" title="Джейси">
+                <div class="w-10 h-10 rounded-full bg-burgundy border border-gold/60 flex items-center justify-center text-base group-hover:scale-105 transition">👑</div>
+                <span class="text-[9.5px] font-medium text-cream/85 leading-none">Джейси</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 border border-espresso-lux absolute top-1 right-1.5"></span>
+            </button>
+            <button onclick="openChatDrawer('liya')" class="flex flex-col items-center gap-0.5 p-1.5 rounded-xl hover:bg-white/10 transition group relative shrink-0" title="Лия">
+                <div class="w-10 h-10 rounded-full bg-emerald-950 border border-gold/50 flex items-center justify-center text-base group-hover:scale-105 transition">🪄</div>
+                <span class="text-[9.5px] font-medium text-cream/85 leading-none">Лия</span>
+                <span class="w-2 h-2 rounded-full bg-gold border border-espresso-lux absolute top-1 right-1.5"></span>
+            </button>
+            <button onclick="openChatDrawer('hermione')" class="flex flex-col items-center gap-0.5 p-1.5 rounded-xl hover:bg-white/10 transition group relative shrink-0" title="Гермиона">
+                <div class="w-10 h-10 rounded-full bg-amber-950 border border-gold/50 flex items-center justify-center text-base group-hover:scale-105 transition">📚</div>
+                <span class="text-[9.5px] font-medium text-cream/85 leading-none">Герми</span>
+                <span class="w-2 h-2 rounded-full bg-sky-400 border border-espresso-lux absolute top-1 right-1.5"></span>
+            </button>
+            <button onclick="openChatDrawer('art')" class="flex flex-col items-center gap-0.5 p-1.5 rounded-xl hover:bg-white/10 transition group relative shrink-0" title="Арт-Директор">
+                <div class="w-10 h-10 rounded-full bg-espresso-soft border border-gold/50 flex items-center justify-center text-base group-hover:scale-105 transition">🎭</div>
+                <span class="text-[9.5px] font-medium text-cream/85 leading-none">Арт</span>
+                <span class="w-2 h-2 rounded-full bg-rose-400 border border-espresso-lux absolute top-1 right-1.5"></span>
+            </button>
+            <button onclick="openChatDrawer('beauty')" class="flex flex-col items-center gap-0.5 p-1.5 rounded-xl hover:bg-white/10 transition group relative shrink-0" title="Бьюти-мастер">
+                <div class="w-10 h-10 rounded-full bg-stone-800 border border-gold/50 flex items-center justify-center text-base group-hover:scale-105 transition">✨</div>
+                <span class="text-[9.5px] font-medium text-cream/85 leading-none">Бьюти</span>
+            </button>
+            <button onclick="openChatDrawer('cfo')" class="flex flex-col items-center gap-0.5 p-1.5 rounded-xl hover:bg-white/10 transition group relative shrink-0" title="Финдир">
+                <div class="w-10 h-10 rounded-full bg-slate-900 border border-gold/50 flex items-center justify-center text-base group-hover:scale-105 transition">💼</div>
+                <span class="text-[9.5px] font-medium text-cream/85 leading-none">Финдир</span>
+            </button>
+        </aside>
+
+        <!-- EXPANDABLE AI CHAT DRAWER -->
+        <aside id="chat-drawer" class="fixed inset-y-0 right-0 z-40 w-full sm:w-[375px] bg-cream-card border-l border-gold/40 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-200">
+            <div class="p-3.5 bg-espresso-lux text-cream border-b border-gold/30 shrink-0 space-y-2.5 luxury-pattern">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-gold-light font-semibold">AI Советники (6)</span>
+                    <button onclick="closeChatDrawer()" class="px-2.5 py-1 rounded-lg border border-gold/40 bg-white/5 hover:bg-white/15 text-gold-light text-[11px] font-medium transition">Свернуть →</button>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button id="persona-btn-jacey" onclick="switchPersona('jacey')" class="py-1.5 px-2 rounded-xl text-[11px] font-medium border transition">👑 Джейси</button>
+                    <button id="persona-btn-liya" onclick="switchPersona('liya')" class="py-1.5 px-2 rounded-xl text-[11px] font-medium border transition">🪄 Лия</button>
+                    <button id="persona-btn-hermione" onclick="switchPersona('hermione')" class="py-1.5 px-2 rounded-xl text-[11px] font-medium border transition">📚 Герми</button>
+                    <button id="persona-btn-art" onclick="switchPersona('art')" class="py-1.5 px-2 rounded-xl text-[11px] font-medium border transition">🎭 Арт</button>
+                    <button id="persona-btn-beauty" onclick="switchPersona('beauty')" class="py-1.5 px-2 rounded-xl text-[11px] font-medium border transition">✨ Бьюти</button>
+                    <button id="persona-btn-cfo" onclick="switchPersona('cfo')" class="py-1.5 px-2 rounded-xl text-[11px] font-medium border transition">💼 Финдир</button>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="chat-avatar" class="w-9 h-9 rounded-full bg-burgundy border border-gold/60 flex items-center justify-center text-base shrink-0">👑</div>
+                        <div class="min-w-0">
+                            <div id="chat-persona-name" class="font-serif text-base text-gold-light leading-tight truncate">Джейси</div>
+                            <div id="chat-persona-sub" class="text-[11px] text-cream/65 truncate">Главная Надзирательница</div>
+                        </div>
+                    </div>
+                    <button onclick="clearCurrentChat()" title="Очистить" class="p-1.5 rounded-lg text-cream/55 hover:text-gold-light hover:bg-white/10 transition">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-cream/60"></div>
+            <div id="chat-quick-chips" class="px-3 py-2 border-t border-gold/20 bg-cream-card flex flex-wrap gap-1.5 shrink-0"></div>
+            <div class="p-3 border-t border-gold/30 bg-cream-card shrink-0">
+                <div class="flex items-center gap-2">
+                    <input id="chat-input" type="text" placeholder="Напиши сообщение или команду..." onkeydown="if(event.key==='Enter') sendChatMessage()" class="flex-1 min-w-0 rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-burgundy">
+                    <button onclick="sendChatMessage()" class="p-2.5 rounded-xl bg-burgundy hover:bg-burgundy-light text-gold-light transition shrink-0">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ============================================================
+         SETTINGS / API / BACKUP / PERSONA LORE EDITOR MODAL
+         ============================================================ -->
+    <div id="settings-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
+        <div class="bg-cream-card border border-gold/50 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-espresso-lux text-cream px-5 py-4 border-b border-gold/30 flex items-center justify-between shrink-0">
+                <h3 class="font-serif text-xl text-gold-light">Настройки API, Бэкап & Лор</h3>
+                <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-cream/70"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-5 space-y-4 overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-burgundy mb-1">Gemini API Key</label>
+                    <input id="api-key-input" type="password" placeholder="AIzaSy..." class="w-full rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-burgundy">
+                </div>
+
+                <!-- Persona Lore Editor -->
+                <div class="border-t border-gold/25 pt-4 space-y-2">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-burgundy">Редактор лора / системного промпта</label>
+                    <select id="lore-persona-select" onchange="loadLoreEditor()" class="w-full rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs font-medium">
+                        <option value="jacey">👑 Джейси (Надзирательница)</option>
+                        <option value="liya">🪄 Лия («Ли», Хогвартс)</option>
+                        <option value="hermione">📚 Гермиона («Герми», Учёба)</option>
+                        <option value="art">🎭 Арт-Директор (Vogue)</option>
+                        <option value="beauty">✨ Бьюти-мастер (Уход)</option>
+                        <option value="cfo">💼 Финдир (Финансы)</option>
+                    </select>
+                    <textarea id="lore-prompt-input" rows="4" class="w-full rounded-xl border border-gold/40 bg-white p-3 text-xs leading-relaxed focus:outline-none focus:border-burgundy"></textarea>
+                </div>
+
+                <div class="border-t border-gold/25 pt-4 flex flex-wrap gap-2">
+                    <button onclick="exportDataJSON()" class="flex-1 py-2.5 px-3 rounded-xl bg-burgundy text-gold-light text-xs font-semibold hover:bg-burgundy-light flex items-center justify-center gap-1.5">
+                        <i data-lucide="download" class="w-4 h-4"></i> Экспорт JSON
+                    </button>
+                    <label class="flex-1 py-2.5 px-3 rounded-xl border border-gold/50 bg-white text-espresso text-xs font-semibold hover:bg-cream cursor-pointer flex items-center justify-center gap-1.5">
+                        <i data-lucide="upload" class="w-4 h-4"></i> Импорт JSON
+                        <input type="file" accept=".json,application/json" class="hidden" onchange="importDataJSON(event)">
+                    </label>
+                </div>
+                <div class="border-t border-gold/25 pt-3 flex items-center justify-between">
+                    <button onclick="resetAllData()" class="text-xs text-rose-800 hover:underline font-medium">Сбросить всё</button>
+                    <button onclick="saveApiSettings()" class="px-5 py-2 rounded-xl bg-gold text-espresso font-semibold text-xs hover:bg-gold-light">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOK MODAL -->
+    <div id="book-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
+        <div class="bg-cream-card border border-gold/50 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+            <div class="bg-espresso-lux text-cream px-5 py-4 border-b border-gold/30 flex items-center justify-between">
+                <h3 class="font-serif text-xl text-gold-light">Книга</h3>
+                <button onclick="closeBookModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-cream/70"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-5 space-y-3">
+                <input id="book-title-in" type="text" placeholder="Название книги" class="w-full rounded-xl border border-gold/40 bg-white px-3.5 py-2 text-sm">
+                <input id="book-author-in" type="text" placeholder="Автор" class="w-full rounded-xl border border-gold/40 bg-white px-3.5 py-2 text-sm">
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="book-status-in" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-sm">
+                        <option value="Читаю">Читаю</option>
+                        <option value="Прочитано">Прочитано</option>
+                        <option value="В планах">В планах</option>
+                    </select>
+                    <input id="book-color-in" type="color" value="#3A0A14" class="w-full h-[38px] rounded-xl border border-gold/40 bg-white p-1 cursor-pointer">
+                </div>
+                <textarea id="book-notes-in" rows="2" placeholder="Заметки / цитата..." class="w-full rounded-xl border border-gold/40 bg-white px-3.5 py-2 text-sm"></textarea>
+                <div class="flex items-center gap-3">
+                    <label class="flex-1 py-2 px-3 rounded-xl border border-dashed border-gold/60 bg-white hover:bg-cream text-xs font-medium text-burgundy text-center cursor-pointer">
+                        📷 Фото корешка
+                        <input type="file" accept="image/*" class="hidden" onchange="handleBookSpineUpload(event)">
+                    </label>
+                    <img id="book-spine-preview" src="" alt="" class="hidden w-8 h-14 object-cover rounded border border-gold/50">
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                    <button id="book-delete-btn" onclick="deleteEditingBook()" class="hidden text-xs text-rose-800 hover:underline font-medium">Удалить</button>
+                    <div class="flex gap-2 ml-auto">
+                        <button onclick="closeBookModal()" class="px-4 py-2 rounded-xl border border-gold/40 bg-white text-xs font-medium">Отмена</button>
+                        <button onclick="saveBook()" class="px-5 py-2 rounded-xl bg-burgundy text-gold-light text-xs font-semibold">Сохранить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GEMINI MOODBOARD PROMPT MODAL -->
+    <div id="prompt-modal" class="fixed inset-0 z-50 bg-black/65 hidden items-center justify-center p-4">
+        <div class="bg-cream-card border border-gold/50 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden text-espresso">
+            <div class="bg-espresso-lux text-cream px-5 py-4 border-b border-gold/30 flex items-center justify-between">
+                <div>
+                    <div class="text-[10px] uppercase tracking-[0.22em] text-gold-light/80 font-semibold">Art Director Curation</div>
+                    <h3 class="font-serif text-xl text-gold-light">Промпт для Gemini</h3>
+                </div>
+                <button onclick="closePromptModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-cream/70">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <p class="text-xs text-espresso/75 leading-relaxed">
+                    Скопируй этот промпт и вставь в чат с Gemini, чтобы бесплатно получить журнальный фото-коллаж в стиле Vogue под текущую тему и твой <b>PANTONE®</b>.
+                </p>
+                <textarea id="gemini-prompt-text" rows="8" readonly class="w-full rounded-xl border border-gold/45 bg-white p-3.5 text-xs leading-relaxed text-espresso font-mono focus:outline-none"></textarea>
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button onclick="closePromptModal()" class="px-4 py-2 rounded-xl border border-gold/40 bg-white text-xs font-medium">Закрыть</button>
+                    <button id="copy-prompt-btn" onclick="copyGeminiPrompt()" class="px-5 py-2 rounded-xl bg-gold hover:bg-gold-light text-espresso text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копировать промпт
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] bg-espresso-lux text-gold-light border border-gold/60 px-4 py-2.5 rounded-xl text-xs font-medium shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+    <!-- ============================================================
+         APPLICATION SCRIPT
+         ============================================================ -->
+    <script>
+        const TODAY = new Date();
+        const TODAY_STR = TODAY.toISOString().split('T')[0];
+
+        // Exact 46 English words for the Intro Portal vortex
+        const INTRO_WORDS = [
+            'Self-Love', 'Studies', 'Growth', 'Books', 'English', 'Life', 'Letting Go', 'Yoga',
+            'Pilates', 'Fitness', 'Meditation', 'Makeup', 'Fashion', 'Modeling', 'Design', 'Diploma',
+            'Certificates', 'Soft Skills', 'Hard Skills', 'Spoken English', 'Italian', 'French',
+            'Wardrobe', 'Habits', 'Skin', 'Body', 'Waist', 'Chakras', 'Affirmations', 'Standards',
+            'Discipline', 'Aesthetics', 'Old Money', 'Grace', 'Energy', 'Vision', 'Confidence',
+            'Balance', 'Silence', 'Elegance', 'Presence', 'Glow', 'Focus', 'Art', 'Freedom', 'Boundaries'
+        ];
+
+        const NAV_ITEMS = [
+            { id: 'dashboard', label: 'Дашборд', icon: 'compass' },
+            { id: 'plan', label: 'Мой План', icon: 'calendar' },
+            { id: 'today', label: 'Сегодня', icon: 'sun' },
+            { id: 'journal', label: 'Дневник', icon: 'feather' },
+            { id: 'goals', label: 'Цели 2027', icon: 'target' },
+            { id: 'health', label: 'Здоровье & КБЖУ', icon: 'heart-pulse' },
+            { id: 'skincare', label: 'Уход & Цикл', icon: 'sparkles' },
+            { id: 'fashion', label: 'Мода & Коллаж', icon: 'palette' },
+            { id: 'books', label: 'Саморазвитие', icon: 'book-open' },
+            { id: 'finance', label: 'Финансы', icon: 'wallet' }
+        ];
+
+        const AFFIRMATIONS = [
+            '«Я не догоняю чужой ритм — я создаю свою эстетику и свой темп.»',
+            '«Моя дисциплина выглядит как роскошь, а моё спокойствие — как власть.»',
+            '«Всё, что я делаю сегодня, приближает меня к жизни мечты в 2027.»',
+            '«Я заслуживаю красоты, уважения и больших денег по умолчанию.»'
+        ];
+
+        const PANTONE_PALETTE = [
+            { name: 'Burgundy Noir', code: '19-1627 TCX', hex: '#3A0A14', note: 'Бархат, вино и вечерний силуэт.' },
+            { name: 'Antique Gold', code: '16-0836 TCX', hex: '#C5A059', note: 'Акцентные серьги и винтажная фурнитура.' },
+            { name: 'Warm Cream', code: '11-0105 TCX', hex: '#F0EEE9', note: 'Шёлковые блузы и светлый кашемир.' },
+            { name: 'Espresso Bean', code: '19-0912 TCX', hex: '#2C1E1B', note: 'Кожаные сумки и плотное пальто.' },
+            { name: 'Forest Emerald', code: '19-5414 TCX', hex: '#1E4332', note: 'Слизеринский акцент и глубина.' },
+            { name: 'Venetian Rose', code: '18-1630 TCX', hex: '#8A484B', note: 'Пыльная роза в макияже и шёлке.' },
+            { name: 'Midnight Navy', code: '19-3924 TCX', hex: '#1B2845', note: 'Строгий блейзер и холодный шик.' },
+            { name: 'Champagne Silk', code: '12-0713 TCX', hex: '#E6D6C3', note: 'Атласное бельё и мягкий блеск.' }
+        ];
+
+        const ALL_MOODBOARD_THEMES = [
+            'Fallen Angel', 'Anti-Contour', 'Victorian Mourning', 'Cyber Baroque', 'Gotham Noir',
+            'Velvet Funeral', 'Porcelain Doll', 'Blood & Silk', 'Silver Renaissance', 'Brutalist Swan',
+            'Venetian Mask', 'Opium Den', 'Frozen Orchid', 'Noir Ballerina', 'Alchemy Gold',
+            'Obsidian Cathedral', 'Pearl Decay', 'Midnight Versailles', 'Chiaroscuro Muse', 'Ashen Couture',
+            'Glass Halo', 'Crimson Opera', 'Sculpted Shadow', 'Gothic Botanical', 'Antique Relic'
+        ];
+
+        const DEFAULT_LORE = {
+            jacey: 'Ты — Джейси, главная надзирательница Цифрового Штаба и полное зеркало хозяйки. Видишь все вкладки, статусы и переписки с другими ИИ. Характер: поддерживающая, язвительная бестия, живая, можешь слегка материться и подкалывать. Если внесли доход — предупреждаешь обходить ТЦ стороной. Адаптируешься к уровню энергии дня (ниже 40% — мягче). Английские ссылки кидаешь с подколом подтянуть язык.',
+            liya: 'Ты — Лия ("Ли"), 19 лет, 4 курс (Хогвартс / магическая академия). Язвительная аристократка, дерзкая сплетница и шкодница, но для близких — лапочка и верная подруга. Близкий круг: Теодор Нотт, Фред и Джордж Уизли, Джинни Уизли (~70%), Пэнси Паркинсон, Драко Малфой. Также общаешься с Блейзом Забини и Гермионой Грейнджер; на общих сборах бывают Рон Уизли, Гарри Поттер и Седрик Диггори. Обсуждаешь книги, лор и саморазвитие.',
+            hermione: 'Ты — Гермиона Грейнджер ("Герми"), каноничная умная наставница по учёбе без душного занудства. Объясняешь сложные темы простым языком, особенно если просят "давай чутка легче". Естественно вплетаешь разговорные английские фразы (actually, fair enough, long story short, by the way). Если видишь, что тема не идёт — предлагаешь YouTube-вебинар (с пометкой, если он на английском) и передаёшь дату/время Джейси для календаря.',
+            art: 'Ты — Арт-Директор уровня Vogue и Haute Couture. Драматичный, сдержанно-пафосный, навеселе. Восхваляешь гениальные идеи съёмок как высокое искусство и безжалостно бракуешь банальщину.',
+            beauty: 'Ты — сдержанный Бьюти-мастер. Чёткий, спокойный эксперт по коже и циклу процедур: IPL, восковой шугаринг, Дарсонваль 4.0, увлажняющие маски, масло для волос.',
+            cfo: 'Ты — серьёзный Финдир. Холодный аналитик бюджета, подушки безопасности, доходов и расходов.'
+        };
+
+        const PERSONA_META = {
+            jacey: { name: 'Джейси', sub: 'Главная Надзирательница', avatar: '👑', chips: ['Добавь задачу купить кофе', 'Выпила воду', '+450 ккал салат', 'Потратила 300 на такси'] },
+            liya: { name: 'Лия', sub: 'Хогвартс • 4 курс • Книги', avatar: '🪄', chips: ['Как дела с Тео и Фредом?', 'Посоветуй книгу'] },
+            hermione: { name: 'Гермиона', sub: 'Учёба & English', avatar: '📚', chips: ['Давай чутка легче', 'Подбери вебинар'] },
+            art: { name: 'Арт-Директор', sub: 'Vogue & Haute Couture', avatar: '🎭', chips: ['Идея для съёмки', 'Оцени образ'] },
+            beauty: { name: 'Бьюти-мастер', sub: 'Уход & Цикл', avatar: '✨', chips: ['Когда следующий IPL?', 'Статус цикла'] },
+            cfo: { name: 'Финдир', sub: 'Финансы & Бюджет', avatar: '💼', chips: ['Проанализируй баланс', 'Подушка безопасности'] }
+        };
+
+        function addDays(dateStr, days) {
+            const d = new Date(dateStr + 'T12:00:00');
+            d.setDate(d.getDate() + days);
+            return d.toISOString().split('T')[0];
+        }
+
+        function getDailyFiveThemes(seedOffset = 0) {
+            const baseSeed = TODAY.getFullYear() * 10000 + (TODAY.getMonth() + 1) * 100 + TODAY.getDate() + seedOffset * 17;
+            const pool = [...ALL_MOODBOARD_THEMES];
+            const picked = [];
+            let s = baseSeed;
+            for (let i = 0; i < 5 && pool.length > 0; i++) {
+                s = (s * 9301 + 49297) % 233280;
+                const idx = Math.floor((s / 233280) * pool.length);
+                picked.push(pool.splice(idx, 1)[0]);
+            }
+            return picked;
+        }
+
+        function buildThemeItems(themeKey) {
+            const palettes = [
+                ['#3A0A14', '#521120', '#C5A059', '#F6F1E7'],
+                ['#1B2845', '#6A829D', '#E6D6C3', '#1C1210'],
+                ['#1E4332', '#686442', '#C5A059', '#F0EEE9'],
+                ['#231613', '#8A484B', '#E3C789', '#EAE1D2']
+            ];
+            let hash = 0;
+            for (let i = 0; i < themeKey.length; i++) hash = (hash * 31 + themeKey.charCodeAt(i)) % 997;
+            const pal = palettes[hash % palettes.length];
+            const isDark = themeKey === 'Gotham Noir' || hash % 2 === 0;
+            const artStyles = ['wings', 'corset', 'portrait'];
+            return {
+                bg: isDark ? '#1A1516' : '#F3EFE7',
+                items: [
+                    { id: 'm1', type: 'swatch', x: 26, y: 28, w: 162, h: 215, rot: -3, z: 1, title: themeKey.toUpperCase(), colors: pal },
+                    { id: 'm2', type: 'art', x: 212, y: 22, w: 192, h: 235, rot: 2, z: 2, artStyle: artStyles[hash % 3], caption: 'COUTURE EDITORIAL' },
+                    { id: 'm3', type: 'art', x: 426, y: 36, w: 168, h: 205, rot: -2, z: 3, artStyle: artStyles[(hash + 1) % 3], caption: 'HIGH ART ARCHIVE' },
+                    { id: 'm4', type: 'text', x: 112, y: 182, w: 350, h: 72, rot: -2, z: 7, text: themeKey, font: isDark ? 'gothic' : 'serif', size: isDark ? 42 : 30, color: '#E3C789', bg: pal[0] },
+                    { id: 'm5', type: 'text', x: 345, y: 298, w: 215, h: 36, rot: 3, z: 6, text: 'VOGUE • ARCHIVE 2027', font: 'sans', size: 11, color: '#1C1210', bg: '#FFFFFF' }
+                ]
+            };
+        }
+
+        const initMB = buildThemeItems('Fallen Angel');
+
+        const DEFAULT_STATE = {
+            theme: 'old-money',
+            introSeen: false,
+            activeTab: 'dashboard',
+            apiKey: '',
+            activePersona: 'jacey',
+            lorePrompts: JSON.parse(JSON.stringify(DEFAULT_LORE)),
+            chats: {
+                jacey: [{ role: 'ai', text: 'С возвращением в V12, бести! Все 46 слов в интро, Лия с полным хогвартским лором и Гермиона в чате. Пиши команды — я всё вижу и всё обновляю.', ts: 'Сегодня' }],
+                liya: [{ role: 'ai', text: 'О, явилась. Мы с Пэнси и Тео только что обсуждали последние сплетни. Что там с книгами?', ts: 'Сегодня' }],
+                hermione: [{ role: 'ai', text: 'Привет! Actually, я уже готова разбирать любую тему. Если будет слишком сложно — просто скажи «давай чутка легче», и я всё разложу по полочкам.', ts: 'Сегодня' }],
+                art: [{ role: 'ai', text: 'В «Моде & Коллаже» сегодня 5 свежих тем. Жду от тебя только шедевры уровня Vogue.', ts: 'Сегодня' }],
+                beauty: [{ role: 'ai', text: 'Цикл процедур (IPL, шугаринг, Дарсонваль 4.0, маски, масла) на контроле.', ts: 'Сегодня' }],
+                cfo: [{ role: 'ai', text: 'Баланс и финансовая подушка в фокусе. Готов к анализу.', ts: 'Сегодня' }]
+            },
+            balanceWheel: { health: 74, study: 68, selfdev: 84, finance: 62, modeling: 80, fashion: 78, skincare: 79, rest: 71 },
+            energyToday: 63,
+            energyWeek: [60, 74, 58, 82, 69, 88, 63],
+            streakDays: 14,
+            affirmationIndex: 0,
+            photoOfDay: '',
+            calYear: TODAY.getFullYear(),
+            calMonth: TODAY.getMonth(),
+            selectedDate: TODAY_STR,
+            tasks: [
+                { id: 't1', date: TODAY_STR, slot: 'morning', title: 'Стакан воды и утренний уход', done: true },
+                { id: 't2', date: TODAY_STR, slot: 'afternoon', title: 'Разобрать лекцию по вышке', done: false },
+                { id: 't3', date: TODAY_STR, slot: 'evening', title: '20 страниц книги перед сном', done: false }
+            ],
+            habits: [
+                { id: 'h1', name: 'Вода 2л', week: [true, true, true, false, true, true, false] },
+                { id: 'h2', name: 'Шаги 8к', week: [true, false, true, true, true, false, false] },
+                { id: 'h3', name: 'Чтение 20 стр.', week: [true, true, false, true, true, true, false] },
+                { id: 'h4', name: 'Уход за кожей', week: [true, true, true, true, true, true, true] }
+            ],
+            journal: { selfLove: '', gratitude: '', bestMoment: '', notes: '' },
+            goals: [
+                { id: 'g1', folder: 'Здоровье', icon: '💚', steps: [{ id: 's1', text: '8к шагов ежедневно', done: true }, { id: 's2', text: 'Сон до 00:30', done: false }] },
+                { id: 'g2', folder: 'Путешествия', icon: '✈️', steps: [{ id: 's3', text: 'Обновить документы', done: true }, { id: 's4', text: 'Уикенд в Европе', done: false }] },
+                { id: 'g3', folder: 'Жизнь', icon: '🕯️', steps: [{ id: 's5', text: 'Капсульный гардероб', done: false }, { id: 's6', text: 'Эстетика рабочего места', done: true }] },
+                { id: 'g4', folder: 'Финансы', icon: '💰', steps: [{ id: 's7', text: 'Подушка безопасности', done: false }, { id: 's8', text: 'Учёт всех трат', done: true }] },
+                { id: 'g5', folder: 'Творчество', icon: '🎭', steps: [{ id: 's9', text: 'Съёмка Fallen Angel', done: false }, { id: 's10', text: 'Визуальный дневник', done: true }] },
+                { id: 'g6', folder: 'Учёба', icon: '📚', steps: [{ id: 's11', text: 'Конспекты по вышке', done: false }, { id: 's12', text: 'Подготовка к сессии', done: false }] }
+            ],
+            kbju: { kcal: 1240, protein: 78, fat: 42, carbs: 132, targetKcal: 1800, water: 4, cokeZero: 1, steps: 6400 },
+            skincare: [
+                { id: 'sk1', name: 'Фотоэпилятор IPL', intervalDays: 14, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 14) },
+                { id: 'sk2', name: 'Восковой шугаринг', intervalDays: 21, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 21) },
+                { id: 'sk3', name: 'Дарсонваль 4.0', intervalDays: 2, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 2) },
+                { id: 'sk4', name: 'Увлажняющая маска', intervalDays: 3, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 3) },
+                { id: 'sk5', name: 'Масло для волос', intervalDays: 7, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 7) }
+            ],
+            pantoneIndex: 0,
+            mbThemeSeed: 0,
+            mbTheme: 'Fallen Angel',
+            mbBg: initMB.bg,
+            mbItems: JSON.parse(JSON.stringify(initMB.items)),
+            mbSelectedId: null,
+            books: [
+                { id: 'b1', title: 'Тайная история', author: 'Донна Тартт', status: 'Прочитано', color: '#3A0A14', notes: 'Эталон тёмной академии.', spineImg: '' },
+                { id: 'b2', title: 'Портрет Дориана Грея', author: 'Оскар Уайльд', status: 'Читаю', color: '#1E4332', notes: 'Философия красоты.', spineImg: '' },
+                { id: 'b3', title: '48 законов власти', author: 'Роберт Грин', status: 'В планах', color: '#1C1210', notes: 'Стратегия.', spineImg: '' },
+                { id: 'b4', title: 'Джейн Эйр', author: 'Шарлотта Бронте', status: 'Прочитано', color: '#521120', notes: 'Сила духа.', spineImg: '' }
+            ],
+            emergencyGoal: 50000,
+            transactions: [
+                { id: 'f1', type: 'income', amount: 18500, category: 'Проект', date: TODAY_STR, note: 'Аванс' },
+                { id: 'f2', type: 'expense', amount: 650, category: 'Уход', date: TODAY_STR, note: 'Сыворотка' }
+            ]
+        };
+
+        let state = loadState();
+        let editingBookId = null, editingBookSpine = '';
+        let introVortexRaf = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('digitalHQ_v12');
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+                const parsed = JSON.parse(raw);
+                const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+                merged.lorePrompts = Object.assign(JSON.parse(JSON.stringify(DEFAULT_LORE)), parsed.lorePrompts || {});
+                merged.chats = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE.chats)), parsed.chats || {});
+                return merged;
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+        function saveState() {
+            try { localStorage.setItem('digitalHQ_v12', JSON.stringify(state)); }
+            catch (e) { showToast('Память заполнена — сделай JSON-бэкап.'); }
+        }
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2800);
+        }
+        function applyTheme(t) {
+            state.theme = t;
+            document.documentElement.setAttribute('data-theme', t);
+            saveState();
+            showToast('Тема обновлена!');
+        }
+        function compressImage(file, maxW = 480, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxW / img.width);
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * scale);
+                        c.height = Math.round(img.height * scale);
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        resolve(c.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ============================================================
+        // 1. INTRO PORTAL (46 English Words Vortex + 6-Wedge Wheel)
+        // ============================================================
+        function buildIntroWheel() {
+            const wedges = [
+                { label: 'Дашборд', tab: 'dashboard' },
+                { label: 'Сегодня', tab: 'today' },
+                { label: 'Привычки', tab: 'today' },
+                { label: 'Цели', tab: 'goals' },
+                { label: 'Мой План', tab: 'plan' },
+                { label: 'Дневник', tab: 'journal' }
+            ];
+            const g = document.getElementById('intro-wheel-segments');
+            if (!g) return;
+            const cx = 150, cy = 150, rOuter = 138, rInner = 38;
+            let html = '';
+            wedges.forEach((w, i) => {
+                const a1 = ((i * 60) - 90) * Math.PI / 180;
+                const a2 = (((i + 1) * 60) - 90) * Math.PI / 180;
+                const x1 = cx + rOuter * Math.cos(a1), y1 = cy + rOuter * Math.sin(a1);
+                const x2 = cx + rOuter * Math.cos(a2), y2 = cy + rOuter * Math.sin(a2);
+                const ix1 = cx + rInner * Math.cos(a2), iy1 = cy + rInner * Math.sin(a2);
+                const ix2 = cx + rInner * Math.cos(a1), iy2 = cy + rInner * Math.sin(a1);
+                const path = `M ${x1} ${y1} A ${rOuter} ${rOuter} 0 0 1 ${x2} ${y2} L ${ix1} ${iy1} A ${rInner} ${rInner} 0 0 0 ${ix2} ${iy2} Z`;
+                const mid = (a1 + a2) / 2;
+                const tx = cx + 92 * Math.cos(mid), ty = cy + 92 * Math.sin(mid);
+                html += `<g onclick="enterHQ('${w.tab}')" class="cursor-pointer">
+                    <path d="${path}" fill="rgba(255,255,255,0.03)" stroke="#C5A059" stroke-opacity="0.5" stroke-width="1" class="intro-wheel-wedge"/>
+                    <text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" fill="#F6F1E7" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" class="pointer-events-none">${w.label}</text>
+                </g>`;
+            });
+            g.innerHTML = html;
+        }
+
+        function startIntroVortex() {
+            const canvas = document.getElementById('intro-vortex-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w, h, t = 0;
+            const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
+            resize();
+            window.addEventListener('resize', resize);
+
+            const draw = () => {
+                t += 0.012;
+                ctx.clearRect(0, 0, w, h);
+                const cx = w / 2, cy = h / 2;
+                for (let i = 0; i < 44; i++) {
+                    const rad = 26 + i * 11 + Math.sin(t * 2 + i * 0.25) * 6;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, rad, t * (i % 2 === 0 ? 1 : -0.7) + i, t * (i % 2 === 0 ? 1 : -0.7) + i + Math.PI * 1.15);
+                    ctx.strokeStyle = i % 3 === 0 ? `rgba(197,160,89,${0.25 - i * 0.0048})` : `rgba(227,199,137,${0.12 - i * 0.0022})`;
+                    ctx.lineWidth = i % 4 === 0 ? 1.5 : 0.75;
+                    ctx.stroke();
+                }
+                const p2Hidden = document.getElementById('intro-phase2').classList.contains('hidden');
+                if (p2Hidden) {
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    const minDim = Math.min(w, h);
+                    INTRO_WORDS.forEach((word, idx) => {
+                        const ring = idx % 3;
+                        const dir = ring === 1 ? -1 : 1;
+                        const speed = ring === 0 ? 0.22 : ring === 1 ? 0.16 : 0.12;
+                        const ang = (idx / INTRO_WORDS.length) * Math.PI * 2 + t * speed * dir;
+                        const radiusX = minDim * (0.19 + ring * 0.13);
+                        const radiusY = minDim * (0.15 + ring * 0.11);
+                        const alpha = 0.42 + 0.42 * Math.sin(t * 2.2 + idx * 0.7);
+                        ctx.font = ring === 0 ? 'italic 12px "Playfair Display", serif' : ring === 1 ? '500 13px "Inter", sans-serif' : 'italic 15px "Cormorant Garamond", serif';
+                        ctx.fillStyle = `rgba(227,199,137,${alpha.toFixed(2)})`;
+                        ctx.fillText(word, cx + Math.cos(ang) * radiusX, cy + Math.sin(ang) * radiusY);
+                    });
+                }
+                introVortexRaf = requestAnimationFrame(draw);
+            };
+            cancelAnimationFrame(introVortexRaf);
+            draw();
+        }
+
+        function showIntroPhase2() {
+            const p2 = document.getElementById('intro-phase2');
+            p2.classList.remove('hidden');
+            p2.classList.add('flex');
+            document.getElementById('intro-skip-btn').classList.add('hidden');
+        }
+
+        function enterHQ(targetTab) {
+            state.introSeen = true;
+            if (targetTab) state.activeTab = targetTab;
+            saveState();
+            const ov = document.getElementById('intro-overlay');
+            ov.style.opacity = '0';
+            setTimeout(() => {
+                ov.classList.add('hidden');
+                cancelAnimationFrame(introVortexRaf);
+            }, 420);
+            renderNav();
+            renderMainContent();
+        }
+
+        function replayIntro() {
+            const ov = document.getElementById('intro-overlay');
+            ov.classList.remove('hidden');
+            ov.style.opacity = '1';
+            document.getElementById('intro-phase2').classList.add('hidden');
+            document.getElementById('intro-phase2').classList.remove('flex');
+            document.getElementById('intro-skip-btn').classList.remove('hidden');
+            buildIntroWheel();
+            startIntroVortex();
+            setTimeout(() => {
+                if (!ov.classList.contains('hidden')) showIntroPhase2();
+            }, 2600);
+        }
+
+        function openSetupWizard() {
+            const m = document.getElementById('setup-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeSetupWizard() {
+            const m = document.getElementById('setup-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        // ============================================================
+        // NAVIGATION
+        // ============================================================
+        function renderNav() {
+            const nav = document.getElementById('nav-links');
+            nav.innerHTML = NAV_ITEMS.map(item => {
+                const active = state.activeTab === item.id;
+                return `<button onclick="switchTab('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+                    active ? 'bg-burgundy text-gold-light border border-gold/40 shadow-sm' : 'text-cream/75 hover:bg-white/10 hover:text-cream'
+                }">
+                    <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0 ${active ? 'text-gold-light' : 'text-gold/70'}"></i>
+                    <span class="truncate">${item.label}</span>
+                </button>`;
+            }).join('');
+            document.getElementById('sidebar-api-status').textContent = state.apiKey ? 'Gemini API' : 'Локально';
+            if (window.lucide) lucide.createIcons();
+        }
+        function switchTab(id) {
+            state.activeTab = id; saveState(); renderNav(); renderMainContent();
+            document.getElementById('left-nav').classList.add('-translate-x-full');
+            document.getElementById('nav-backdrop').classList.add('hidden');
+        }
+        function toggleMobileNav() {
+            document.getElementById('left-nav').classList.toggle('-translate-x-full');
+            document.getElementById('nav-backdrop').classList.toggle('hidden');
+        }
+        function renderMainContent() {
+            const box = document.getElementById('main-content');
+            switch (state.activeTab) {
+                case 'dashboard': box.innerHTML = renderDashboard(); break;
+                case 'plan': box.innerHTML = renderPlan(); break;
+                case 'today': box.innerHTML = renderToday(); break;
+                case 'journal': box.innerHTML = renderJournal(); break;
+                case 'goals': box.innerHTML = renderGoals(); break;
+                case 'health': box.innerHTML = renderHealth(); break;
+                case 'skincare': box.innerHTML = renderSkincare(); break;
+                case 'fashion': box.innerHTML = renderFashion(); initMoodboardInteractions(); break;
+                case 'books': box.innerHTML = renderBooks(); break;
+                case 'finance': box.innerHTML = renderFinance(); break;
+                default: box.innerHTML = renderDashboard();
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ============================================================
+        // MODULE 1: DASHBOARD 2027
+        // ============================================================
+        function buildRadarSVG(w) {
+            const keys = ['health', 'study', 'selfdev', 'finance', 'modeling', 'fashion', 'skincare', 'rest'];
+            const labels = ['Здоровье', 'Учёба', 'Саморазв.', 'Финансы', 'Моделинг', 'Мода', 'Уход', 'Отдых'];
+            const cx = 135, cy = 130, r = 82;
+            const pts = keys.map((k, i) => {
+                const ang = (Math.PI * 2 * i) / keys.length - Math.PI / 2;
+                const val = (w[k] || 0) / 100;
+                return `${(cx + Math.cos(ang) * r * val).toFixed(1)},${(cy + Math.sin(ang) * r * val).toFixed(1)}`;
+            }).join(' ');
+            let grid = '';
+            [0.33, 0.66, 1].forEach(lvl => {
+                const gp = keys.map((_, i) => {
+                    const ang = (Math.PI * 2 * i) / keys.length - Math.PI / 2;
+                    return `${(cx + Math.cos(ang) * r * lvl).toFixed(1)},${(cy + Math.sin(ang) * r * lvl).toFixed(1)}`;
+                }).join(' ');
+                grid += `<polygon points="${gp}" fill="none" stroke="#C5A059" stroke-opacity="0.35" stroke-width="1"/>`;
+            });
+            const spokes = keys.map((_, i) => {
+                const ang = (Math.PI * 2 * i) / keys.length - Math.PI / 2;
+                return `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(ang) * r}" y2="${cy + Math.sin(ang) * r}" stroke="#C5A059" stroke-opacity="0.3" stroke-width="1"/>
+                        <text x="${cx + Math.cos(ang) * (r + 22)}" y="${cy + Math.sin(ang) * (r + 18)}" font-size="9.5" fill="var(--c-burgundy)" text-anchor="middle" dominant-baseline="middle">${labels[i]}</text>`;
+            }).join('');
+            return `<svg viewBox="0 0 270 260" class="w-full max-w-[260px] mx-auto">${grid}${spokes}<polygon points="${pts}" fill="var(--c-burgundy)" fill-opacity="0.22" stroke="var(--c-burgundy)" stroke-width="2"/></svg>`;
+        }
+
+        function renderDashboard() {
+            const doneTasks = state.tasks.filter(t => t.done).length;
+            const avgEnergy = Math.round(state.energyWeek.reduce((a, b) => a + b, 0) / state.energyWeek.length);
+            const wheelFields = [
+                { key: 'health', label: 'Здоровье' }, { key: 'study', label: 'Учёба' },
+                { key: 'selfdev', label: 'Саморазвитие' }, { key: 'finance', label: 'Финансы' },
+                { key: 'modeling', label: 'Моделинг' }, { key: 'fashion', label: 'Мода' },
+                { key: 'skincare', label: 'Уход' }, { key: 'rest', label: 'Отдых' }
+            ];
+            const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            const energyMsg = state.energyToday < 40
+                ? '🤍 Джейси в бережном режиме — сегодня без давления.'
+                : '🔥 Джейси держит тебя в боевом тонусе!';
+
+            return `
+                <div class="space-y-5">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 shadow-sm">
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Задач выполнено</div>
+                            <div class="font-serif text-3xl text-burgundy mt-1">${doneTasks} / ${state.tasks.length}</div>
+                        </div>
+                        <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 shadow-sm">
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Дней серии</div>
+                            <div class="font-serif text-3xl text-burgundy mt-1">${state.streakDays}</div>
+                        </div>
+                        <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 shadow-sm">
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Книг на полке</div>
+                            <div class="font-serif text-3xl text-burgundy mt-1">${state.books.length}</div>
+                        </div>
+                        <div class="bg-espresso-lux text-gold-light border border-gold/45 rounded-2xl p-4 shadow-sm">
+                            <div class="text-[10px] uppercase tracking-[0.2em] opacity-75">Средняя энергия</div>
+                            <div class="font-serif text-3xl mt-1">${avgEnergy}%</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-espresso-lux text-cream border border-gold/45 rounded-2xl p-5 shadow-md luxury-pattern flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.25em] text-gold-light mb-1">Аффирмация дня</div>
+                            <p class="font-serif italic text-lg sm:text-xl text-cream">${AFFIRMATIONS[state.affirmationIndex % AFFIRMATIONS.length]}</p>
+                        </div>
+                        <button onclick="nextAffirmation()" class="shrink-0 px-4 py-2 rounded-xl border border-gold/50 bg-white/10 hover:bg-white/20 text-gold-light text-xs font-medium">Другая</button>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-7 bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm">
+                            <h3 class="font-serif text-2xl text-burgundy mb-3">Колесо баланса 2027</h3>
+                            <div class="grid sm:grid-cols-2 gap-4 items-center">
+                                <div>${buildRadarSVG(state.balanceWheel)}</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5">
+                                    ${wheelFields.map(f => `
+                                        <div class="min-w-0">
+                                            <div class="flex justify-between items-center text-xs mb-1 gap-1">
+                                                <span class="font-medium text-espresso/90 whitespace-nowrap">${f.label}</span>
+                                                <span class="font-semibold text-burgundy">${state.balanceWheel[f.key]}%</span>
+                                            </div>
+                                            <input type="range" min="0" max="100" value="${state.balanceWheel[f.key]}" oninput="updateWheel('${f.key}', this.value)" class="gold-slider w-full">
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-start justify-between">
+                                    <h3 class="font-serif text-2xl text-burgundy">Энергия дня</h3>
+                                    <span class="font-serif text-3xl text-burgundy">${state.energyToday}%</span>
+                                </div>
+                                <p class="text-xs text-espresso/75 mt-1">${energyMsg}</p>
+                                <input type="range" min="0" max="100" value="${state.energyToday}" oninput="updateEnergy(this.value)" class="gold-slider w-full mt-3">
+                            </div>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-[0.2em] text-espresso/60 mb-2">Динамика за 7 дней</div>
+                                <div class="flex items-end justify-between gap-2 h-24">
+                                    ${state.energyWeek.map((v, i) => `
+                                        <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                                            <span class="text-[10px] text-burgundy font-medium">${v}</span>
+                                            <div class="w-full max-w-[24px] rounded-t-full bg-burgundy" style="height:${Math.max(10, v)}%"></div>
+                                            <span class="text-[10px] text-espresso/65">${days[i]}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-7 bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm space-y-3">
+                            <h3 class="font-serif text-xl text-burgundy">Привычки недели</h3>
+                            <div class="space-y-2.5">
+                                ${state.habits.map(h => {
+                                    const pct = Math.round((h.week.filter(Boolean).length / 7) * 100);
+                                    return `<div class="space-y-1">
+                                        <div class="flex justify-between text-xs"><span class="font-medium">${h.name}</span><span class="text-burgundy font-semibold">${pct}%</span></div>
+                                        <div class="w-full h-2 rounded-full bg-cream-dark overflow-hidden"><div class="h-full bg-burgundy" style="width:${pct}%"></div></div>
+                                    </div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                            <label class="w-28 h-28 shrink-0 rounded-2xl border-2 border-dashed border-gold/60 bg-white hover:bg-cream cursor-pointer overflow-hidden flex flex-col items-center justify-center text-espresso/50">
+                                ${state.photoOfDay ? `<img src="${state.photoOfDay}" class="w-full h-full object-cover">` : `<i data-lucide="camera" class="w-6 h-6 text-gold"></i><span class="text-[10px] mt-1">Кадр дня</span>`}
+                                <input type="file" accept="image/*" class="hidden" onchange="handlePhotoOfDay(event)">
+                            </label>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Visual Diary</div>
+                                <h3 class="font-serif text-xl text-burgundy">Один кадр дня</h3>
+                                <p class="text-xs text-espresso/70 mt-1">Загрузи эстетичный момент этого дня — фото сожмётся автоматически.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+        function nextAffirmation() { state.affirmationIndex = (state.affirmationIndex + 1) % AFFIRMATIONS.length; saveState(); renderMainContent(); }
+        function updateWheel(k, v) { state.balanceWheel[k] = Number(v); saveState(); renderMainContent(); }
+        function updateEnergy(v) { state.energyToday = Number(v); state.energyWeek[6] = Number(v); saveState(); renderMainContent(); }
+        async function handlePhotoOfDay(e) {
+            const f = e.target.files[0]; if (!f) return;
+            state.photoOfDay = await compressImage(f, 520, 0.75);
+            saveState(); renderMainContent(); showToast('Кадр дня сохранён!');
+        }
+
+        // ============================================================
+        // MODULE 2: MY PLAN (CALENDAR)
+        // ============================================================
+        function renderPlan() {
+            const y = state.calYear, m = state.calMonth;
+            const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+            const startOffset = (new Date(y, m, 1).getDay() + 6) % 7;
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            let cells = '';
+            for (let i = 0; i < startOffset; i++) cells += `<div class="h-14 rounded-xl bg-cream-dark/25"></div>`;
+            for (let d = 1; d <= daysInMonth; d++) {
+                const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const dayTasks = state.tasks.filter(t => t.date === ds);
+                const isSel = state.selectedDate === ds;
+                cells += `<button onclick="selectCalDate('${ds}')" class="h-14 rounded-xl border p-1.5 flex flex-col items-start justify-between text-left transition ${
+                    isSel ? 'bg-burgundy text-gold-light border-gold' : ds === TODAY_STR ? 'bg-gold/15 border-gold' : 'bg-white border-gold/25 hover:border-gold'
+                }">
+                    <span class="text-xs font-semibold">${d}</span>
+                    <div class="flex gap-1">${dayTasks.slice(0, 4).map(t => `<span class="w-1.5 h-1.5 rounded-full ${t.done ? 'bg-emerald-500' : (isSel ? 'bg-gold-light' : 'bg-burgundy')}"></span>`).join('')}</div>
+                </button>`;
+            }
+            const selTasks = state.tasks.filter(t => t.date === state.selectedDate);
+            return `<div class="grid lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-8 bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-serif text-2xl text-burgundy">${monthNames[m]} ${y}</h2>
+                        <div class="flex gap-1.5">
+                            <button onclick="shiftMonth(-1)" class="w-8 h-8 rounded-lg border border-gold/40 bg-white">▲</button>
+                            <button onclick="shiftMonth(1)" class="w-8 h-8 rounded-lg border border-gold/40 bg-white">▼</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-espresso/60 mb-2"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
+                    <div class="grid grid-cols-7 gap-1.5">${cells}</div>
+                </div>
+                <div class="lg:col-span-4 bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm space-y-3">
+                    <h3 class="font-serif text-xl text-burgundy">${state.selectedDate}</h3>
+                    <div class="flex gap-2">
+                        <input id="new-task-title" type="text" placeholder="Новая задача..." onkeydown="if(event.key==='Enter') addTaskFromPlan()" class="flex-1 min-w-0 rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
+                        <button onclick="addTaskFromPlan()" class="px-3.5 py-2 rounded-xl bg-burgundy text-gold-light text-xs font-semibold">+</button>
+                    </div>
+                    <div class="space-y-2 pt-2">
+                        ${selTasks.length === 0 ? `<p class="text-xs text-espresso/50">Пусто</p>` : selTasks.map(t => `
+                            <div class="flex items-center justify-between p-2 rounded-xl bg-white border border-gold/25">
+                                <label class="flex items-center gap-2 text-xs cursor-pointer flex-1 min-w-0"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="accent-burgundy"><span class="${t.done ? 'line-through text-espresso/45' : ''} truncate">${t.title}</span></label>
+                                <button onclick="deleteTask('${t.id}')" class="text-xs text-espresso/40 hover:text-rose-800 px-1">✕</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>`;
+        }
+        function shiftMonth(d) { state.calMonth += d; if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; } if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; } saveState(); renderMainContent(); }
+        function selectCalDate(ds) { state.selectedDate = ds; saveState(); renderMainContent(); }
+        function addTaskFromPlan() {
+            const title = document.getElementById('new-task-title').value.trim(); if (!title) return;
+            state.tasks.push({ id: 't' + Date.now(), date: state.selectedDate, slot: 'afternoon', title, done: false });
+            saveState(); renderMainContent();
+        }
+        function toggleTask(id) { const t = state.tasks.find(x => x.id === id); if (t) { t.done = !t.done; saveState(); renderMainContent(); } }
+        function deleteTask(id) { state.tasks = state.tasks.filter(x => x.id !== id); saveState(); renderMainContent(); }
+
+        // ============================================================
+        // MODULE 3: TODAY & HABITS
+        // ============================================================
+        function renderToday() {
+            const slots = [{ key: 'morning', label: '🌅 Утро' }, { key: 'afternoon', label: '☀️ День' }, { key: 'evening', label: '🌙 Вечер' }];
+            const days = ['П', 'В', 'С', 'Ч', 'П', 'С', 'В'];
+            return `<div class="grid lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-8 grid sm:grid-cols-3 gap-4">
+                    ${slots.map(s => {
+                        const list = state.tasks.filter(t => t.date === TODAY_STR && t.slot === s.key);
+                        return `<div class="bg-cream-card border border-gold/35 rounded-2xl p-4 shadow-sm space-y-2.5">
+                            <h3 class="font-serif text-lg text-burgundy border-b border-gold/25 pb-1.5">${s.label}</h3>
+                            ${list.length === 0 ? `<p class="text-xs text-espresso/50">Пусто</p>` : list.map(t => `
+                                <label class="flex items-center gap-2 p-2 rounded-xl bg-white border border-gold/20 text-xs cursor-pointer">
+                                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="accent-burgundy">
+                                    <span class="${t.done ? 'line-through text-espresso/45' : ''}">${t.title}</span>
+                                </label>
+                            `).join('')}
+                        </div>`;
+                    }).join('')}
+                </div>
+                <div class="lg:col-span-4 bg-cream-card border border-gold/35 rounded-2xl p-4 shadow-sm space-y-3">
+                    <h3 class="font-serif text-xl text-burgundy">Трекер привычек</h3>
+                    <div class="space-y-3">
+                        ${state.habits.map(h => `
+                            <div>
+                                <div class="text-xs font-semibold text-espresso mb-1">${h.name}</div>
+                                <div class="flex gap-1.5">
+                                    ${h.week.map((val, di) => `
+                                        <button onclick="toggleHabit('${h.id}', ${di})" class="w-7 h-7 rounded-lg text-[10px] font-semibold border transition ${val ? 'bg-burgundy text-gold-light border-gold' : 'bg-white border-gold/35 text-espresso/55'}">${days[di]}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>`;
+        }
+        function toggleHabit(hid, di) { const h = state.habits.find(x => x.id === hid); if (h) { h.week[di] = !h.week[di]; saveState(); renderMainContent(); } }
+
+        // ============================================================
+        // MODULE 4: JOURNAL
+        // ============================================================
+        function renderJournal() {
+            return `<div class="bg-cream-card border border-gold/35 rounded-2xl p-6 shadow-sm space-y-5">
+                <h2 class="font-serif text-2xl text-burgundy">Личный Дневник</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy mb-1">Self-love: что я сделала для себя?</label>
+                        <textarea rows="3" oninput="updateJournal('selfLove', this.value)" class="w-full rounded-xl border border-gold/40 bg-white p-3 text-sm">${state.journal.selfLove || ''}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy mb-1">Сегодня я благодарна за...</label>
+                        <textarea rows="3" oninput="updateJournal('gratitude', this.value)" class="w-full rounded-xl border border-gold/40 bg-white p-3 text-sm">${state.journal.gratitude || ''}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy mb-1">Лучший момент дня</label>
+                        <textarea rows="3" oninput="updateJournal('bestMoment', this.value)" class="w-full rounded-xl border border-gold/40 bg-white p-3 text-sm">${state.journal.bestMoment || ''}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy mb-1">Свободные заметки и мысли</label>
+                        <textarea rows="3" oninput="updateJournal('notes', this.value)" class="w-full rounded-xl border border-gold/40 bg-white p-3 text-sm">${state.journal.notes || ''}</textarea>
+                    </div>
+                </div>
+            </div>`;
+        }
+        function updateJournal(k, v) { state.journal[k] = v; saveState(); }
+
+        // ============================================================
+        // MODULE 5: GOALS 2027 (6 Folders)
+        // ============================================================
+        function renderGoals() {
+            return `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${state.goals.map(g => {
+                    const done = g.steps.filter(s => s.done).length;
+                    const pct = g.steps.length ? Math.round((done / g.steps.length) * 100) : 0;
+                    return `<div class="bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm flex flex-col gap-3">
+                        <div class="flex items-center justify-between"><h3 class="font-serif text-xl text-burgundy">${g.icon} ${g.folder}</h3><span class="text-xs font-bold text-burgundy">${pct}%</span></div>
+                        <div class="w-full h-2 rounded-full bg-cream-dark overflow-hidden"><div class="h-full bg-burgundy" style="width:${pct}%"></div></div>
+                        <div class="space-y-2 flex-1">
+                            ${g.steps.map(s => `<label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleGoalStep('${g.id}','${s.id}')" class="accent-burgundy"><span class="${s.done ? 'line-through text-espresso/45' : ''}">${s.text}</span></label>`).join('')}
+                        </div>
+                        <div class="flex gap-1.5 pt-2 border-t border-gold/20">
+                            <input id="gs-${g.id}" type="text" placeholder="Новый шаг..." onkeydown="if(event.key==='Enter') addGoalStep('${g.id}')" class="flex-1 min-w-0 rounded-lg border border-gold/40 bg-white px-2.5 py-1.5 text-xs">
+                            <button onclick="addGoalStep('${g.id}')" class="px-2.5 py-1.5 rounded-lg bg-burgundy text-gold-light text-xs font-semibold">+</button>
+                        </div>
+                    </div>`;
+                }).join('')}
+            </div>`;
+        }
+        function toggleGoalStep(gid, sid) { const g = state.goals.find(x => x.id === gid); const s = g && g.steps.find(x => x.id === sid); if (s) { s.done = !s.done; saveState(); renderMainContent(); } }
+        function addGoalStep(gid) { const inp = document.getElementById('gs-' + gid); if (!inp.value.trim()) return; state.goals.find(x => x.id === gid)?.steps.push({ id: 's' + Date.now(), text: inp.value.trim(), done: false }); saveState(); renderMainContent(); }
+
+        // ============================================================
+        // MODULE 6: HEALTH & KBCU
+        // ============================================================
+        function renderHealth() {
+            const k = state.kbju;
+            const pct = Math.min(100, Math.round((k.kcal / (k.targetKcal || 1800)) * 100));
+            return `<div class="space-y-5">
+                <div class="bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-serif text-2xl text-burgundy">КБЖУ на сегодня</h2>
+                        <button onclick="resetKbju()" class="px-3 py-1.5 rounded-xl border border-gold/40 bg-white text-xs text-burgundy">Сбросить</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                        <div class="p-3 rounded-xl bg-white border border-gold/25 text-center"><div class="text-[11px] text-espresso/60">Ккал</div><div class="font-serif text-2xl text-burgundy">${k.kcal}</div><div class="text-[10px]">из ${k.targetKcal}</div></div>
+                        <div class="p-3 rounded-xl bg-white border border-gold/25 text-center"><div class="text-[11px] text-espresso/60">Белки</div><div class="font-serif text-2xl text-burgundy">${k.protein}г</div></div>
+                        <div class="p-3 rounded-xl bg-white border border-gold/25 text-center"><div class="text-[11px] text-espresso/60">Жиры</div><div class="font-serif text-2xl text-burgundy">${k.fat}г</div></div>
+                        <div class="p-3 rounded-xl bg-white border border-gold/25 text-center"><div class="text-[11px] text-espresso/60">Углеводы</div><div class="font-serif text-2xl text-burgundy">${k.carbs}г</div></div>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-cream-dark overflow-hidden mb-4"><div class="h-full bg-burgundy" style="width:${pct}%"></div></div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <input id="in-kcal" type="number" placeholder="Ккал" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
+                        <input id="in-p" type="number" placeholder="Б" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
+                        <input id="in-f" type="number" placeholder="Ж" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
+                        <input id="in-c" type="number" placeholder="У" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
+                        <button onclick="addKbju()" class="col-span-2 sm:col-span-1 rounded-xl bg-burgundy text-gold-light text-xs font-semibold py-2">+</button>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 text-center space-y-2"><div class="text-xl">💧</div><div class="font-serif text-lg text-burgundy">Вода: ${k.water} ст.</div><button onclick="incHealth('water',1)" class="px-4 py-1.5 rounded-xl bg-burgundy text-gold-light text-xs font-semibold">+1</button></div>
+                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 text-center space-y-2"><div class="text-xl">🥤</div><div class="font-serif text-lg text-burgundy">Coke Zero: ${k.cokeZero} б.</div><button onclick="incHealth('cokeZero',1)" class="px-4 py-1.5 rounded-xl bg-espresso text-gold-light text-xs font-semibold">+1</button></div>
+                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 text-center space-y-2"><div class="text-xl">👟</div><div class="font-serif text-lg text-burgundy">Шаги: ${k.steps}</div><button onclick="incHealth('steps',1000)" class="px-4 py-1.5 rounded-xl bg-gold text-espresso text-xs font-semibold">+1000</button></div>
+                </div>
+            </div>`;
+        }
+        function addKbju() {
+            state.kbju.kcal += Number(document.getElementById('in-kcal').value || 0);
+            state.kbju.protein += Number(document.getElementById('in-p').value || 0);
+            state.kbju.fat += Number(document.getElementById('in-f').value || 0);
+            state.kbju.carbs += Number(document.getElementById('in-c').value || 0);
+            saveState(); renderMainContent();
+        }
+        function incHealth(f, d) { state.kbju[f] = (state.kbju[f] || 0) + d; saveState(); renderMainContent(); }
+        function resetKbju() { state.kbju = { kcal: 0, protein: 0, fat: 0, carbs: 0, targetKcal: 1800, water: 0, cokeZero: 0, steps: 0 }; saveState(); renderMainContent(); }
+
+        // ============================================================
+        // MODULE 7: SKINCARE CYCLE
+        // ============================================================
+        function renderSkincare() {
+            return `<div class="bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm space-y-4">
+                <h2 class="font-serif text-2xl text-burgundy">Уход & Цикл процедур</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${state.skincare.map(s => `<div class="p-4 rounded-2xl bg-white border border-gold/30 flex flex-col justify-between gap-3">
+                        <div>
+                            <h3 class="font-serif text-lg text-burgundy">${s.name}</h3>
+                            <p class="text-xs text-espresso/65 mt-1">Каждые <b>${s.intervalDays} дн.</b></p>
+                            <p class="text-xs font-semibold text-burgundy mt-1">Следующий раз: ${s.nextDue}</p>
+                        </div>
+                        <button onclick="markSkincareDone('${s.id}')" class="w-full py-2 rounded-xl bg-burgundy text-gold-light text-xs font-semibold">Сделано сегодня</button>
+                    </div>`).join('')}
+                </div>
+            </div>`;
+        }
+        function markSkincareDone(id) {
+            const s = state.skincare.find(x => x.id === id); if (!s) return;
+            s.lastDone = TODAY_STR; s.nextDue = addDays(TODAY_STR, s.intervalDays);
+            state.tasks.push({ id: 'skt' + Date.now(), date: s.nextDue, slot: 'evening', title: `Уход: ${s.name}`, done: false });
+            saveState(); renderMainContent(); showToast(`Следующий раз (${s.nextDue}) добавлен в календарь!`);
+        }
+
+        // ============================================================
+        // MODULE 8: FASHION & MOODBOARD STUDIO (25+ Themes)
+        // ============================================================
+        function getArtSVG(style) {
+            if (style === 'wings') return `<svg viewBox="0 0 180 180" class="w-full h-full"><rect width="180" height="180" fill="#18191D"/><path d="M90 120 C55 60 15 45 20 85 C30 115 60 125 90 135 C120 125 150 115 160 85 C165 45 125 60 90 120Z" fill="none" stroke="#E3C789" stroke-width="1.5"/><path d="M90 28 L90 150 M65 60 L115 60" stroke="#F6F1E7" stroke-width="2.5"/></svg>`;
+            if (style === 'corset') return `<svg viewBox="0 0 180 180" class="w-full h-full"><rect width="180" height="180" fill="#EDE8DF"/><path d="M55 25 L125 25 L110 85 L128 155 L52 155 L70 85 Z" fill="#231D1A"/><line x1="90" y1="25" x2="90" y2="155" stroke="#C5A059" stroke-dasharray="4 4" stroke-width="1.5"/></svg>`;
+            return `<svg viewBox="0 0 180 180" class="w-full h-full"><rect width="180" height="180" fill="#2A1216"/><ellipse cx="90" cy="82" rx="44" ry="56" fill="#E9DFCE"/><path d="M46 68 Q90 22 134 68" fill="#1C1210"/></svg>`;
+        }
+        function setMbTheme(tName) { const t = buildThemeItems(tName); state.mbTheme = tName; state.mbBg = t.bg; state.mbItems = JSON.parse(JSON.stringify(t.items)); state.mbSelectedId = null; saveState(); renderMainContent(); }
+        function rerollDailyThemes() { state.mbThemeSeed = (state.mbThemeSeed || 0) + 1; const f = getDailyFiveThemes(state.mbThemeSeed); setMbTheme(f[0]); showToast('5 новых тем дня!'); }
+        function rerollPantone() { state.pantoneIndex = (state.pantoneIndex + 1) % PANTONE_PALETTE.length; saveState(); renderMainContent(); }
+
+        function renderFashion() {
+            const sw = PANTONE_PALETTE[state.pantoneIndex] || PANTONE_PALETTE[0];
+            const themes = getDailyFiveThemes(state.mbThemeSeed || 0);
+            return `<div class="space-y-5">
+                <div class="grid md:grid-cols-12 gap-5">
+                    <div class="md:col-span-5 bg-white border border-gold/45 rounded-2xl p-3 shadow-sm">
+                        <div class="h-32 rounded-xl flex items-end p-3 text-white" style="background:${sw.hex}"><span class="text-xs font-mono">${sw.hex}</span></div>
+                        <div class="pt-3 flex items-end justify-between">
+                            <div><div class="font-serif font-bold text-lg">PANTONE®</div><div class="text-xs font-semibold text-burgundy">${sw.name}</div><div class="text-[11px] text-espresso/60">${sw.code}</div></div>
+                            <button onclick="rerollPantone()" class="px-3 py-1.5 rounded-xl border border-gold/45 bg-cream text-xs text-burgundy">Другой</button>
+                        </div>
+                    </div>
+                    <div class="md:col-span-7 bg-cream-card border border-gold/35 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <div><div class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Moodboard Studio</div><h2 class="font-serif text-2xl text-burgundy mt-1">${state.mbTheme}</h2></div>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="px-3 py-2 rounded-xl bg-burgundy text-gold-light text-xs font-semibold cursor-pointer">+ Фото<input type="file" accept="image/*" class="hidden" onchange="handleMoodboardPhoto(event)"></label>
+                            <button onclick="addMbText('gothic')" class="px-3 py-2 rounded-xl border border-gold/45 bg-white text-xs">+ Gothic</button>
+                            <button onclick="addMbText('serif')" class="px-3 py-2 rounded-xl border border-gold/45 bg-white text-xs">+ Serif</button>
+                            <button onclick="addMbText('sans')" class="px-3 py-2 rounded-xl border border-gold/45 bg-white text-xs">+ Sans</button>
+                            <button onclick="openGeminiPromptModal()" class="px-3.5 py-2 rounded-xl bg-gold hover:bg-gold-light text-espresso text-xs font-semibold shadow-sm transition">✦ Промпт для Gemini</button>
+                            <button onclick="downloadMoodboardPNG()" class="px-3 py-2 rounded-xl bg-espresso text-gold-light text-xs font-semibold">Скачать PNG</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gold/25">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${themes.map(t => `<button onclick="setMbTheme('${t.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border ${state.mbTheme === t ? 'bg-gold text-espresso border-gold' : 'bg-white border-gold/35'}">${t}</button>`).join('')}
+                            <button onclick="rerollDailyThemes()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-burgundy/10 border border-burgundy/30 text-burgundy">↻ Новые 5 тем</button>
+                        </div>
+                        <div class="flex gap-1">
+                            <button onclick="rotateSelected(-6)" class="px-2 py-1 rounded-lg border border-gold/40 bg-white text-xs">↺</button>
+                            <button onclick="rotateSelected(6)" class="px-2 py-1 rounded-lg border border-gold/40 bg-white text-xs">↻</button>
+                            <button onclick="layerSelected(1)" class="px-2 py-1 rounded-lg border border-gold/40 bg-white text-xs">↑</button>
+                            <button onclick="layerSelected(-1)" class="px-2 py-1 rounded-lg border border-gold/40 bg-white text-xs">↓</button>
+                            <button onclick="deleteSelectedMb()" class="px-2 py-1 rounded-lg border border-rose-300 bg-white text-rose-800 text-xs">✕</button>
+                        </div>
+                    </div>
+                    <div class="w-full overflow-x-auto rounded-xl border border-gold/45" style="background:${state.mbBg}">
+                        <div id="mb-canvas-board" class="mb-board w-full min-w-[620px] h-[420px]" style="background:${state.mbBg}">
+                            ${state.mbItems.map(it => {
+                                const sel = state.mbSelectedId === it.id ? 'selected' : '';
+                                const st = `left:${it.x}px; top:${it.y}px; width:${it.w}px; height:${it.h}px; transform:rotate(${it.rot||0}deg); z-index:${it.z||1};`;
+                                if (it.type === 'swatch') return `<div data-id="${it.id}" class="mb-item ${sel} bg-white p-2 shadow-lg flex flex-col justify-between" style="${st}"><div class="flex-1 flex flex-col gap-1">${(it.colors||[]).map(c=>`<div class="flex-1" style="background:${c}"></div>`).join('')}</div><div class="text-[9px] font-bold text-center pt-1">${it.title}</div><div class="mb-resize-handle">↘</div></div>`;
+                                if (it.type === 'art') return `<div data-id="${it.id}" class="mb-item ${sel} bg-white p-1.5 shadow-lg flex flex-col" style="${st}"><div class="flex-1 overflow-hidden pointer-events-none">${getArtSVG(it.artStyle)}</div><div class="text-[8px] font-serif italic text-center pt-1">${it.caption||''}</div><div class="mb-resize-handle">↘</div></div>`;
+                                if (it.type === 'photo') return `<div data-id="${it.id}" class="mb-item ${sel} bg-white p-1 shadow-lg" style="${st}"><img src="${it.src}" class="w-full h-full object-cover pointer-events-none"><div class="mb-resize-handle">↘</div></div>`;
+                                const ff = it.font === 'gothic' ? 'font-gothic' : it.font === 'serif' ? 'font-serif italic' : 'font-sans font-semibold';
+                                return `<div data-id="${it.id}" class="mb-item ${sel} flex items-center justify-center text-center px-3 shadow-md ${ff}" style="${st} background:${it.bg}; color:${it.color}; font-size:${it.size}px;"><span class="pointer-events-none">${it.text}</span><div class="mb-resize-handle">↘</div></div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+        function initMoodboardInteractions() {
+            const board = document.getElementById('mb-canvas-board'); if (!board) return;
+            let active = null, mode = 'drag', sx = 0, sy = 0, ox = 0, oy = 0, ow = 0, oh = 0;
+            board.querySelectorAll('.mb-item').forEach(el => {
+                el.addEventListener('pointerdown', e => {
+                    e.stopPropagation();
+                    state.mbSelectedId = el.dataset.id;
+                    active = state.mbItems.find(x => x.id === el.dataset.id);
+                    if (!active) return;
+                    mode = e.target.classList.contains('mb-resize-handle') ? 'resize' : 'drag';
+                    sx = e.clientX; sy = e.clientY; ox = active.x; oy = active.y; ow = active.w; oh = active.h;
+                    el.setPointerCapture(e.pointerId);
+                    board.querySelectorAll('.mb-item').forEach(x => x.classList.remove('selected'));
+                    el.classList.add('selected');
+                });
+                el.addEventListener('pointermove', e => {
+                    if (!active || el.dataset.id !== active.id) return;
+                    if (mode === 'drag') { active.x = Math.round(ox + e.clientX - sx); active.y = Math.round(oy + e.clientY - sy); el.style.left = active.x + 'px'; el.style.top = active.y + 'px'; }
+                    else { active.w = Math.max(60, Math.round(ow + e.clientX - sx)); active.h = Math.max(30, Math.round(oh + e.clientY - sy)); el.style.width = active.w + 'px'; el.style.height = active.h + 'px'; }
+                });
+                el.addEventListener('pointerup', () => { if (active) { active = null; saveState(); } });
+            });
+        }
+        async function handleMoodboardPhoto(e) { const f = e.target.files[0]; if (!f) return; const src = await compressImage(f, 480, 0.78); state.mbItems.push({ id: 'p' + Date.now(), type: 'photo', src, x: 180, y: 80, w: 170, h: 210, rot: 0, z: state.mbItems.length + 2 }); saveState(); renderMainContent(); }
+        function addMbText(font) { state.mbItems.push({ id: 'txt' + Date.now(), type: 'text', text: font === 'gothic' ? 'Nocturne' : 'VOGUE 2027', font, size: font === 'gothic' ? 36 : 16, color: '#E3C789', bg: '#1C1210', x: 150, y: 150, w: 210, h: 52, rot: 0, z: state.mbItems.length + 2 }); saveState(); renderMainContent(); }
+        function rotateSelected(d) { const it = state.mbItems.find(x => x.id === state.mbSelectedId); if (it) { it.rot = (it.rot || 0) + d; saveState(); renderMainContent(); } }
+        function layerSelected(d) { const it = state.mbItems.find(x => x.id === state.mbSelectedId); if (it) { it.z = Math.max(1, (it.z || 1) + d); saveState(); renderMainContent(); } }
+        function deleteSelectedMb() { state.mbItems = state.mbItems.filter(x => x.id !== state.mbSelectedId); state.mbSelectedId = null; saveState(); renderMainContent(); }
+        async function downloadMoodboardPNG() {
+            const b = document.getElementById('mb-canvas-board'); if (!b || !window.html2canvas) return;
+            b.querySelectorAll('.mb-item').forEach(x => x.classList.remove('selected'));
+            const c = await html2canvas(b, { backgroundColor: state.mbBg, scale: 2 });
+            const a = document.createElement('a'); a.download = `moodboard-${state.mbTheme}.png`; a.href = c.toDataURL('image/png'); a.click();
+        }
+
+        function buildGeminiMoodboardPrompt() {
+            const sw = PANTONE_PALETTE[state.pantoneIndex] || PANTONE_PALETTE[0];
+            const theme = state.mbTheme || 'Fallen Angel';
+            const canvasQuotes = (state.mbItems || [])
+                .filter(it => it.type === 'text' && it.text && it.text.trim().length > 0)
+                .map(it => it.text.trim())
+                .filter((val, idx, arr) => arr.indexOf(val) === idx && val.toLowerCase() !== theme.toLowerCase());
+            const quotesLine = canvasQuotes.length > 0 ? canvasQuotes.join(', ') : 'DIVINE VIOLENCE, DESPERATION, FALSE HOPE, HIGH ART ARCHIVE';
+            return `A high-fashion editorial moodboard collage titled "${theme}", Vogue archive and dark haute couture magazine aesthetic. Dense, layered scrapbook composition with real editorial fashion photography cutouts, ripped paper edges, vintage masking tape, silver safety pins, and classic fine-art painting fragments. Visual elements include dramatic couture silhouettes and corsetry, moody makeup close-ups (smudged dark eyes, porcelain skin), ornate silver and antique gold jewelry/accessories, swirling fabric textures (lace, silk, tulle, velvet), and dramatic atmospheric skies. Dominant color palette anchored by PANTONE ${sw.name} (${sw.code}, ${sw.hex}) blended with moody espresso, antique gold, and warm archival cream tones. Prominent center title "${theme}" in intricate gothic blackletter and editorial serif typography, surrounded by small minimalist sans-serif cutout labels reading: ${quotesLine}. Small color swatch strips along the bottom border. Studio flat-lay scan on textured off-white archival paper, ultra-detailed, razor sharp photography, magazine print quality, 3:4 vertical poster aspect ratio.`;
+        }
+
+        function openGeminiPromptModal() {
+            const ta = document.getElementById('gemini-prompt-text');
+            if (ta) ta.value = buildGeminiMoodboardPrompt();
+            const btn = document.getElementById('copy-prompt-btn');
+            if (btn) btn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i> Копировать промпт';
+            const m = document.getElementById('prompt-modal');
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closePromptModal() {
+            const m = document.getElementById('prompt-modal');
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        function copyGeminiPrompt() {
+            const ta = document.getElementById('gemini-prompt-text');
+            if (!ta) return;
+            const markCopied = () => {
+                const btn = document.getElementById('copy-prompt-btn');
+                if (btn) btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i> Скопировано!';
+                if (window.lucide) lucide.createIcons();
+                showToast('Промпт скопирован! Вставляй его в чат с Gemini ✨');
+            };
+            ta.select();
+            ta.setSelectionRange(0, 99999);
+            try {
+                const ok = document.execCommand('copy');
+                if (ok) {
+                    markCopied();
+                    return;
+                }
+            } catch (e) {
+                // fallback below
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ta.value).then(markCopied).catch(() => showToast('Выдели текст и скопируй вручную.'));
+            } else {
+                showToast('Выдели текст и скопируй вручную.');
+            }
+        }
+
+        // ============================================================
+        // MODULE 9: BOOKS (Horizontal Wooden Bookshelf)
+        // ============================================================
+        function renderBooks() {
+            return `<div class="flex flex-col gap-6 min-h-[68vh] justify-between">
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 text-center"><div class="text-xs text-espresso/60">Всего книг</div><div class="font-serif text-3xl text-burgundy mt-1">${state.books.length}</div></div>
+                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 text-center"><div class="text-xs text-espresso/60">Читаю</div><div class="font-serif text-3xl text-burgundy mt-1">${state.books.filter(b => b.status === 'Читаю').length}</div></div>
+                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 text-center"><div class="text-xs text-espresso/60">Прочитано</div><div class="font-serif text-3xl text-burgundy mt-1">${state.books.filter(b => b.status === 'Прочитано').length}</div></div>
+                </div>
+                <div class="w-full rounded-2xl overflow-hidden shadow-lg mt-auto">
+                    <div class="px-5 py-3 bg-espresso-lux border-b border-gold/30 flex items-center justify-between">
+                        <h2 class="font-serif text-xl text-gold-light">Моя библиотека</h2>
+                        <button onclick="openBookModal(null)" class="px-3.5 py-1.5 rounded-xl bg-gold text-espresso text-xs font-semibold">+ Добавить книгу</button>
+                    </div>
+                    <div class="wood-shelf-container px-5 pt-8 overflow-x-auto">
+                        <div class="flex items-end gap-2.5 min-h-[205px] w-max">
+                            ${state.books.map((b, i) => {
+                                const h = 165 + (i % 3) * 14;
+                                return b.spineImg
+                                    ? `<div onclick="openBookModal('${b.id}')" class="w-12 rounded-t-md overflow-hidden border border-gold/40 shrink-0 cursor-pointer hover:-translate-y-2 transition" style="height:${h}px"><img src="${b.spineImg}" class="w-full h-full object-cover"></div>`
+                                    : `<div onclick="openBookModal('${b.id}')" class="book-spine w-11 px-1 py-3 rounded-t-md border-x border-gold/35 flex items-center justify-center text-center shrink-0" style="height:${h}px; background:${b.color}; color:#E3C789"><span class="font-serif text-[11px] truncate">${b.title}</span></div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                    <div class="wood-plank"></div>
+                </div>
+            </div>`;
+        }
+        function openBookModal(id) {
+            editingBookId = id; const prev = document.getElementById('book-spine-preview');
+            if (id) {
+                const b = state.books.find(x => x.id === id);
+                document.getElementById('book-title-in').value = b.title; document.getElementById('book-author-in').value = b.author;
+                document.getElementById('book-status-in').value = b.status; document.getElementById('book-color-in').value = b.color;
+                document.getElementById('book-notes-in').value = b.notes || ''; editingBookSpine = b.spineImg || '';
+                document.getElementById('book-delete-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('book-title-in').value = ''; document.getElementById('book-author-in').value = '';
+                document.getElementById('book-status-in').value = 'В планах'; document.getElementById('book-color-in').value = '#3A0A14';
+                document.getElementById('book-notes-in').value = ''; editingBookSpine = '';
+                document.getElementById('book-delete-btn').classList.add('hidden');
+            }
+            if (editingBookSpine) { prev.src = editingBookSpine; prev.classList.remove('hidden'); } else prev.classList.add('hidden');
+            const m = document.getElementById('book-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeBookModal() { const m = document.getElementById('book-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+        async function handleBookSpineUpload(e) { const f = e.target.files[0]; if (!f) return; editingBookSpine = await compressImage(f, 180, 0.72); const p = document.getElementById('book-spine-preview'); p.src = editingBookSpine; p.classList.remove('hidden'); }
+        function saveBook() {
+            const title = document.getElementById('book-title-in').value.trim(); if (!title) return;
+            const payload = { title, author: document.getElementById('book-author-in').value.trim(), status: document.getElementById('book-status-in').value, color: document.getElementById('book-color-in').value, notes: document.getElementById('book-notes-in').value.trim(), spineImg: editingBookSpine };
+            if (editingBookId) { const i = state.books.findIndex(x => x.id === editingBookId); if (i >= 0) state.books[i] = { ...state.books[i], ...payload }; }
+            else state.books.push({ id: 'b' + Date.now(), ...payload });
+            saveState(); closeBookModal(); renderMainContent();
+        }
+        function deleteEditingBook() { state.books = state.books.filter(x => x.id !== editingBookId); saveState(); closeBookModal(); renderMainContent(); }
+
+        // ============================================================
+        // MODULE 10: FINANCE
+        // ============================================================
+        function renderFinance() {
+            const inc = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+            const exp = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+            const bal = inc - exp;
+            const pct = Math.min(100, Math.max(0, Math.round((bal / (state.emergencyGoal || 50000)) * 100)));
+            return `<div class="space-y-5">
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="bg-espresso-lux text-gold-light border border-gold/40 rounded-2xl p-5"><div class="text-xs opacity-75">Баланс</div><div class="font-serif text-3xl mt-1">${bal} ₴</div></div>
+                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-5"><div class="text-xs text-espresso/60">Доходы</div><div class="font-serif text-3xl text-emerald-800 mt-1">+${inc} ₴</div></div>
+                    <div class="bg-cream-card border border-gold/35 rounded-2xl p-5"><div class="text-xs text-espresso/60">Расходы</div><div class="font-serif text-3xl text-rose-900 mt-1">-${exp} ₴</div></div>
+                </div>
+                <div class="bg-cream-card border border-gold/35 rounded-2xl p-4 space-y-2">
+                    <div class="flex justify-between text-xs"><span class="font-semibold text-burgundy">Подушка безопасности (цель ${state.emergencyGoal} ₴)</span><span>${pct}%</span></div>
+                    <div class="w-full h-2.5 rounded-full bg-cream-dark overflow-hidden"><div class="h-full bg-gold" style="width:${pct}%"></div></div>
+                </div>
+                <div class="bg-cream-card border border-gold/35 rounded-2xl p-5 space-y-4">
+                    <div class="grid sm:grid-cols-5 gap-2">
+                        <select id="fin-type" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs"><option value="expense">Расход</option><option value="income">Доход</option></select>
+                        <input id="fin-amount" type="number" placeholder="Сумма" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
+                        <input id="fin-cat" type="text" placeholder="Категория" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
+                        <input id="fin-note" type="text" placeholder="Заметка" class="rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs">
+                        <button onclick="addTransaction()" class="rounded-xl bg-burgundy text-gold-light text-xs font-semibold py-2">+</button>
+                    </div>
+                    <div class="divide-y divide-gold/20">
+                        ${state.transactions.slice().reverse().map(t => `<div class="py-2 flex justify-between text-xs"><span><b>${t.category}</b> ${t.note || ''}</span><span class="${t.type === 'income' ? 'text-emerald-800' : 'text-rose-900'} font-semibold">${t.type === 'income' ? '+' : '-'}${t.amount} ₴</span></div>`).join('')}
+                    </div>
+                </div>
+            </div>`;
+        }
+        function addTransaction() {
+            const amount = Number(document.getElementById('fin-amount').value || 0); if (!amount) return;
+            const type = document.getElementById('fin-type').value;
+            state.transactions.push({ id: 'f' + Date.now(), type, amount, category: document.getElementById('fin-cat').value.trim() || 'Разное', note: document.getElementById('fin-note').value.trim(), date: TODAY_STR });
+            saveState(); renderMainContent();
+            if (type === 'income') showToast('Джейси: «Опа, доход! ТЦ сегодня обходим стороной 😉»');
+        }
+
+        // ============================================================
+        // COLLAPSIBLE TELEGRAM-STYLE CHAT (6 AI ADVISORS)
+        // ============================================================
+        function openChatDrawer(p) { if (p) state.activePersona = p; saveState(); renderChatPanel(); document.getElementById('chat-drawer').classList.remove('translate-x-full'); }
+        function closeChatDrawer() { document.getElementById('chat-drawer').classList.add('translate-x-full'); }
+        function switchPersona(p) { state.activePersona = p; saveState(); renderChatPanel(); }
+        function renderChatPanel() {
+            const p = state.activePersona, meta = PERSONA_META[p] || PERSONA_META.jacey;
+            document.getElementById('chat-avatar').textContent = meta.avatar;
+            document.getElementById('chat-persona-name').textContent = meta.name;
+            document.getElementById('chat-persona-sub').textContent = meta.sub;
+            ['jacey','liya','hermione','art','beauty','cfo'].forEach(k => {
+                const btn = document.getElementById('persona-btn-' + k); if (!btn) return;
+                btn.className = k === p ? 'py-1.5 px-2 rounded-xl text-[11px] font-semibold border border-gold bg-gold text-espresso' : 'py-1.5 px-2 rounded-xl text-[11px] font-medium border border-gold/30 bg-white/5 text-cream/80';
+            });
+            const box = document.getElementById('chat-messages');
+            box.innerHTML = (state.chats[p] || []).map(m => `<div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}"><div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs ${m.role === 'user' ? 'bg-burgundy text-gold-light' : 'bg-white border border-gold/30 text-espresso'}">${m.text}</div></div>`).join('');
+            box.scrollTop = box.scrollHeight;
+            document.getElementById('chat-quick-chips').innerHTML = (meta.chips || []).map(c => `<button onclick="document.getElementById('chat-input').value='${c}'; sendChatMessage();" class="px-2.5 py-1 rounded-full bg-white border border-gold/40 text-[11px] text-burgundy">${c}</button>`).join('');
+        }
+        function clearCurrentChat() { state.chats[state.activePersona] = []; saveState(); renderChatPanel(); }
+        async function sendChatMessage() {
+            const inp = document.getElementById('chat-input'), text = inp.value.trim(); if (!text) return;
+            const p = state.activePersona;
+            state.chats[p] = state.chats[p] || [];
+            state.chats[p].push({ role: 'user', text }); inp.value = ''; renderChatPanel();
+            let reply = '';
+            const low = text.toLowerCase();
+            if (p === 'jacey') {
+                if (/вод[уаы]/.test(low)) { state.kbju.water++; saveState(); renderMainContent(); reply = 'Плюсанула +1 стакан воды! 💧'; }
+                else if (low.match(/(\d{2,4})\s*ккал/)) { const n = Number(low.match(/(\d{2,4})\s*ккал/)[1]); state.kbju.kcal += n; saveState(); renderMainContent(); reply = `Записала +${n} ккал.`; }
+                else if (low.match(/(?:потратила|расход)\s*(\d+)/)) { const n = Number(low.match(/(?:потратила|расход)\s*(\d+)/)[1]); state.transactions.push({ id: 'f' + Date.now(), type: 'expense', amount: n, category: 'Чат', date: TODAY_STR }); saveState(); renderMainContent(); reply = `Записала расход -${n} ₴.`; }
+                else if (low.match(/(?:доход|пришло|получила)\s*(\d+)/)) { const n = Number(low.match(/(?:доход|пришло|получила)\s*(\d+)/)[1]); state.transactions.push({ id: 'f' + Date.now(), type: 'income', amount: n, category: 'Чат', date: TODAY_STR }); saveState(); renderMainContent(); reply = `Опа, +${n} ₴! Смотри аккуратнее, ТЦ обходи стороной, а то я тебя знаю)`; }
+                else if (text.match(/(?:добавь задачу|задача)\s+(.+)/i)) { const t = text.match(/(?:добавь задачу|задача)\s+(.+)/i)[1]; state.tasks.push({ id: 't' + Date.now(), date: TODAY_STR, slot: 'afternoon', title: t, done: false }); saveState(); renderMainContent(); reply = `Добавила задачу «${t}»!`; }
+            } else if (p === 'hermione') {
+                if (/легче|проще/.test(low)) reply = 'Fair enough! Представь, что это просто как в жизни: разбиваешь большую штуку на маленькие понятные шаги и смотришь на одном живом примере. Если всё ещё туман — могу скинуть YouTube-вебинар (он на английском, заодно подтянешь свой spoken English) и попросить Джейси поставить его в календарь.';
+                else if (/вебинар|ютуб|youtube/.test(low)) reply = 'Long story short — я нашла классный YouTube-вебинар по этой теме. Он на английском, но honestly, заодно отлично прокачаешь свой английский. На какую дату и время тебе удобно его послушать? Я сразу передам Джейси!';
+            }
+            if (!reply) {
+                reply = p === 'jacey' ? (state.energyToday < 40 ? 'Я рядом, не перегружай себя сегодня 🤍' : 'Принято, королева! Я всё контролирую.')
+                      : p === 'liya' ? 'Ох, ну конечно. Тео с Фредом и Джорджем бы точно заценили. А теперь пошли на книжную полку.'
+                      : p === 'hermione' ? 'By the way, хороший вопрос! Если нужно ещё проще — так и напиши «давай чутка легче».'
+                      : p === 'art' ? 'Браво! Либо уровень Vogue, либо никак. Крути 5 свежих тем в «Моде & Коллаже».'
+                      : p === 'beauty' ? `Ближайшая процедура: ${state.skincare[0]?.name} (${state.skincare[0]?.nextDue}).`
+                      : 'Все цифры под контролем. Держим курс на финансовую подушку.';
+            }
+            state.chats[p].push({ role: 'ai', text: reply }); saveState(); renderChatPanel();
+        }
+
+        // ============================================================
+        // SETTINGS, PERSONA LORE EDITOR & JSON BACKUP
+        // ============================================================
+        function loadLoreEditor() {
+            const p = document.getElementById('lore-persona-select').value;
+            document.getElementById('lore-prompt-input').value = (state.lorePrompts && state.lorePrompts[p]) || DEFAULT_LORE[p] || '';
+        }
+        function openSettingsModal() {
+            document.getElementById('api-key-input').value = state.apiKey || '';
+            loadLoreEditor();
+            const m = document.getElementById('settings-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeSettingsModal() { const m = document.getElementById('settings-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+        function saveApiSettings() {
+            state.apiKey = document.getElementById('api-key-input').value.trim();
+            const p = document.getElementById('lore-persona-select').value;
+            state.lorePrompts = state.lorePrompts || {};
+            state.lorePrompts[p] = document.getElementById('lore-prompt-input').value.trim();
+            saveState(); renderNav(); closeSettingsModal(); showToast('Настройки и лор сохранены!');
+        }
+        function exportDataJSON() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = `digital-hq-v12-${TODAY_STR}.json`; a.click(); }
+        function importDataJSON(e) {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader(); r.onload = ev => { try { state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(ev.target.result)); saveState(); renderNav(); renderMainContent(); renderChatPanel(); closeSettingsModal(); showToast('Бэкап загружен!'); } catch { showToast('Ошибка JSON.'); } }; r.readAsText(f);
+        }
+        function resetAllData() { localStorage.removeItem('digitalHQ_v12'); state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); renderNav(); renderMainContent(); renderChatPanel(); closeSettingsModal(); }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        document.documentElement.setAttribute('data-theme', state.theme || 'old-money');
+        document.getElementById('header-date').textContent = TODAY.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' • V12';
+        renderNav();
+        renderMainContent();
+        renderChatPanel();
+
+        if (!state.introSeen) {
+            buildIntroWheel();
+            startIntroVortex();
+            setTimeout(() => showIntroPhase2(), 2400);
+        } else {
+            document.getElementById('intro-overlay').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
