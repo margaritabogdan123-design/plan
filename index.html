@@ -43,9 +43,6 @@
     </script>
 
     <style>
-        /* ============================================================
-           THEME VARIABLES (4 Luxury Palettes)
-           ============================================================ */
         :root, [data-theme="old-money"] {
             --c-burgundy: #3A0A14;
             --c-burgundy-light: #541220;
@@ -131,7 +128,6 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.22);
         }
 
-        /* INTRO PORTAL */
         #intro-overlay {
             background: radial-gradient(circle at center, #3A0A14 0%, #1D0B0E 48%, #0E0707 100%);
             transition: opacity 0.45s ease;
@@ -149,7 +145,6 @@
         }
         .animate-fade-up { animation: fadeUpIn 0.65s ease forwards; }
 
-        /* MOODBOARD STUDIO */
         .mb-board {
             position: relative;
             overflow: hidden;
@@ -185,7 +180,6 @@
         }
         .mb-item.selected .mb-resize-handle { display: flex; }
 
-        /* WOODEN BOOKSHELF */
         .wood-shelf-container {
             background: linear-gradient(180deg, #2A1914 0%, #1C100D 100%);
             border: 2px solid #6B4A2B;
@@ -208,9 +202,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- ============================================================
-         1. INTRO PORTAL OVERLAY (46-Word Vortex + 6-Wedge Wheel)
-         ============================================================ -->
+    <!-- 1. INTRO PORTAL OVERLAY -->
     <div id="intro-overlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-4 text-cream overflow-hidden">
         <canvas id="intro-vortex-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
@@ -254,9 +246,7 @@
         </div>
     </div>
 
-    <!-- ============================================================
-         2. THEME SWITCHER MODAL (4 Luxury Themes)
-         ============================================================ -->
+    <!-- 2. THEME SWITCHER MODAL -->
     <div id="setup-modal" class="fixed inset-0 z-[110] bg-black/70 hidden items-center justify-center p-4">
         <div class="bg-cream-card border border-gold/50 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden text-espresso">
             <div class="bg-espresso-lux text-cream px-5 py-4 border-b border-gold/30 flex items-center justify-between">
@@ -291,9 +281,7 @@
         </div>
     </div>
 
-    <!-- ============================================================
-         TOP HEADER
-         ============================================================ -->
+    <!-- TOP HEADER -->
     <header class="h-[64px] shrink-0 bg-espresso-lux text-cream border-b border-gold/40 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30 luxury-pattern">
         <div class="flex items-center gap-3 min-w-0">
             <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-xl border border-gold/40 text-gold-light hover:bg-white/10 transition">
@@ -319,9 +307,7 @@
         </div>
     </header>
 
-    <!-- ============================================================
-         MAIN LAYOUT: LEFT NAV + CENTER + RIGHT TELEGRAM RAIL (6 AI)
-         ============================================================ -->
+    <!-- MAIN LAYOUT -->
     <div class="flex-1 flex flex-col lg:flex-row min-h-0">
 
         <!-- LEFT NAVIGATION SIDEBAR -->
@@ -346,7 +332,7 @@
             <div id="main-content" class="max-w-6xl mx-auto"></div>
         </main>
 
-        <!-- RIGHT TELEGRAM-STYLE CHAT RAIL (~72px collapsed, 6 AI Advisors) -->
+        <!-- RIGHT TELEGRAM-STYLE CHAT RAIL -->
         <aside id="chat-rail" class="w-full lg:w-[74px] shrink-0 bg-espresso-lux text-cream border-t lg:border-t-0 lg:border-l border-gold/35 flex lg:flex-col items-center justify-around lg:justify-start py-2 lg:py-3 gap-0.5 lg:gap-2.5 luxury-pattern lg:h-[calc(100vh-64px)] lg:sticky lg:top-[64px] z-20 overflow-x-auto lg:overflow-y-auto">
             <button onclick="openChatDrawer('jacey')" class="flex flex-col items-center gap-0.5 p-1.5 rounded-xl hover:bg-white/10 transition group relative shrink-0" title="Джейси">
                 <div class="w-10 h-10 rounded-full bg-burgundy border border-gold/60 flex items-center justify-center text-base group-hover:scale-105 transition">👑</div>
@@ -410,10 +396,12 @@
             <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-cream/60"></div>
             <div id="chat-quick-chips" class="px-3 py-2 border-t border-gold/20 bg-cream-card flex flex-wrap gap-1.5 shrink-0"></div>
             <div class="p-3 border-t border-gold/30 bg-cream-card shrink-0">
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5">
                     <input type="file" id="food-photo-input" accept="image/*" class="hidden" onchange="handleFoodPhoto(this)">
                     <button onclick="document.getElementById('food-photo-input').click()" title="Распознать еду по фото" class="px-2.5 py-2.5 rounded-xl border border-gold/40 bg-white text-burgundy hover:bg-gold/10 text-sm shrink-0">📷</button>
-                    <input id="chat-input" type="text" placeholder="Напиши сообщение или команду..." onkeydown="if(event.key==='Enter') sendChatMessage()" class="flex-1 min-w-0 rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-burgundy">
+                    <input type="file" id="chat-any-photo-input" accept="image/*" class="hidden" onchange="handleChatAnyPhoto(this)">
+                    <button onclick="document.getElementById('chat-any-photo-input').click()" title="Прикрепить любое фото для советника" class="px-2.5 py-2.5 rounded-xl border border-gold/40 bg-white text-burgundy hover:bg-gold/10 text-sm shrink-0">📎</button>
+                    <input id="chat-input" type="text" placeholder="Напиши сообщение или команду..." onkeydown="if(event.key==='Enter') sendChatMessage()" class="flex-1 min-w-0 rounded-xl border border-gold/40 bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-burgundy">
                     <button onclick="sendChatMessage()" class="p-2.5 rounded-xl bg-burgundy hover:bg-burgundy-light text-gold-light transition shrink-0">
                         <i data-lucide="send" class="w-4 h-4"></i>
                     </button>
@@ -422,9 +410,7 @@
         </aside>
     </div>
 
-    <!-- ============================================================
-         SETTINGS / API / BACKUP / PERSONA LORE EDITOR MODAL
-         ============================================================ -->
+    <!-- SETTINGS / API / BACKUP / LORE MODAL -->
     <div id="settings-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
         <div class="bg-cream-card border border-gold/50 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
             <div class="bg-espresso-lux text-cream px-5 py-4 border-b border-gold/30 flex items-center justify-between shrink-0">
@@ -436,8 +422,6 @@
                     <label class="block text-xs font-semibold uppercase tracking-wider text-burgundy mb-1">Gemini API Key</label>
                     <input id="api-key-input" type="password" placeholder="AIzaSy..." class="w-full rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-burgundy">
                 </div>
-
-                <!-- Persona Lore Editor -->
                 <div class="border-t border-gold/25 pt-4 space-y-2">
                     <label class="block text-xs font-semibold uppercase tracking-wider text-burgundy">Редактор лора / системного промпта</label>
                     <select id="lore-persona-select" onchange="loadLoreEditor()" class="w-full rounded-xl border border-gold/40 bg-white px-3 py-2 text-xs font-medium">
@@ -450,7 +434,6 @@
                     </select>
                     <textarea id="lore-prompt-input" rows="4" class="w-full rounded-xl border border-gold/40 bg-white p-3 text-xs leading-relaxed focus:outline-none focus:border-burgundy"></textarea>
                 </div>
-
                 <div class="border-t border-gold/25 pt-4 flex flex-wrap gap-2">
                     <button onclick="exportDataJSON()" class="flex-1 py-2.5 px-3 rounded-xl bg-burgundy text-gold-light text-xs font-semibold hover:bg-burgundy-light flex items-center justify-center gap-1.5">
                         <i data-lucide="download" class="w-4 h-4"></i> Экспорт JSON
@@ -534,9 +517,6 @@
 
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] bg-espresso-lux text-gold-light border border-gold/60 px-4 py-2.5 rounded-xl text-xs font-medium shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
-    <!-- ============================================================
-         APPLICATION SCRIPT
-         ============================================================ -->
     <script>
         const TODAY = new Date();
         const TODAY_STR = TODAY.toISOString().split('T')[0];
@@ -589,12 +569,57 @@
             'Glass Halo', 'Crimson Opera', 'Sculpted Shadow', 'Gothic Botanical', 'Antique Relic'
         ];
 
+        const COSMETICS_LIBRARY = [
+            { cat: 'daily', name: 'Skinbar Cleansing Gel Daily Gentle', desc: 'Мягкий ежедневный гель с гиалуроновой кислотой и магнолией', when: 'Утром и вечером (у раковины / в душе)' },
+            { cat: 'daily', name: 'I Am Ukrainian Hydrophilic Oil (Lavender)', desc: 'Гидрофильное масло для снятия макияжа и SPF', when: 'Вечером на сухую кожу перед гелем (основное)' },
+            { cat: 'daily', name: 'Skinbar Daily Soft Hydrophilic Oil', desc: 'Запасное гидрофильное масло (макадамия и лотос)', when: 'В запас или в дорожный флакон' },
+            { cat: 'daily', name: 'Skinbar Face Tonic Ultra Moisturizing', desc: 'Увлажняющий тоник с гиалуроновой кислотой и ниацином', when: 'Утром и вечером сразу после умывания' },
+            { cat: 'daily', name: 'Mr. Scrubber Hyaluronic Acid Face Hydrator 0.4%', desc: 'Увлажняющий спрей-мист с гиалуроновой кислотой', when: 'Днём поверх ухода или перед сывороткой' },
+            { cat: 'daily', name: 'Skinbar Face Serum Ultra Moisturizing', desc: 'Базовая увлажняющая сыворотка (гиалуронка 3% + алоэ)', when: 'Утром и вечером на влажную от тоника кожу' },
+            { cat: 'daily', name: 'Mr. Scrubber Vitamin C Skin Booster Milk Serum', desc: 'Молочная сыворотка-бустер с витамином С для сияния', when: 'Утром 3–4 раза в неделю (вместо базовой сыворотки)' },
+            { cat: 'daily', name: 'Skinbar Face Cream Ultra Moisturizing', desc: 'Базовый увлажняющий крем с гиалуронкой и коллагеном', when: 'Утром и вечером для закрытия сыворотки' },
+            { cat: 'daily', name: 'Mr. Scrubber 4D Hyaluronic Acid Instant Hydrator', desc: 'Лёгкий спрей-гидратор с 4D-гиалуроновой кислотой', when: 'Утром или в течение дня для освежения' },
+            { cat: 'daily', name: 'Mr. Scrubber 2 Види Гіалуронової Кислоти Cream', desc: 'Увлажняющий крем для лица с 2 видами гиалуронки', when: 'Чередовать с кремом Skinbar (утро/вечер)' },
+            { cat: 'daily', name: 'Mr. Scrubber Good Night My Beauty Elixir', desc: 'Ночная восстанавливающая сыворотка-эликсир', when: 'Вечером 3–4 раза в неделю для восстановления' },
+            { cat: 'daily', name: 'Shiseido Benefiance Wrinkle Smoothing Eye Cream', desc: 'Питательный антивозрастной крем для век (миниатюра)', when: 'Вечером на область вокруг глаз (особенно в сухость)' },
+            { cat: 'daily', name: 'Mr. Scrubber Less Shadows Brightening Eye Cream', desc: 'Осветляющий крем под глаза от тёмных кругов', when: 'Утром и вечером (базовый уход вокруг глаз)' },
+            { cat: 'daily', name: 'CTR Group & Kuchma Natali Brow & Lash Oil', desc: 'Аргановое масло для роста и питания бровей и ресниц', when: 'На ночь щёточкой на чистые брови и ресницы' },
+            { cat: 'daily', name: 'Beleon Professional Cuticle Oil Pen', desc: 'Масло-карандаш для увлажнения кутикулы', when: 'Ежедневно на ночь и в течение дня' },
+            { cat: 'fridge', name: 'The Ordinary Alpha Arbutin 2% + HA', desc: 'Сыворотка с альфа-арбутином против пигментации и постакне', when: 'Утром/вечером курсом; холод замедляет окисление' },
+            { cat: 'fridge', name: 'Skinbar Eye Serum Bright Boost (Caffeine 1%)', desc: 'Сыворотка для век с кофеином и пептидами', when: 'Утром: холод и кофеин мгновенно убирают отёки' },
+            { cat: 'fridge', name: 'Skinbar Hydrogel Patch Multi Refresh', desc: 'Гидрогелевые патчи с гиалуронкой и центеллой', when: 'Утром на 15 минут против припухлостей' },
+            { cat: 'fridge', name: 'Mr. Scrubber Vitamin C Eye Patch', desc: 'Осветляющие патчи для век с витамином С', when: 'Утром для свежего взгляда и сияния' },
+            { cat: 'fridge', name: 'Mr. Scrubber Instant Cooling Green Tea Mask', desc: 'Охлаждающая маска с экстрактом зелёного чая', when: '1–2 раза в неделю утром/днём для тонуса кожи' },
+            { cat: 'fridge', name: 'Malevich Beta Pure Mist 6 in 1', desc: 'Успокаивающий и себорегулирующий мист с ниацинамидом', when: 'Днём в жару или после тренировок для свежести' },
+            { cat: 'fridge', name: 'Hollyskin Artichoke Skin Perfecting Mask', desc: 'Маска с артишоком для выравнивания тона и пор', when: '1 раз в неделю перед важным выходом' },
+            { cat: 'fridge', name: 'Bioaqua V7 Deep Hydration Orange Mask', desc: 'Увлажняющая тканевая маска с экстрактом апельсина', when: '1 раз в неделю для экспресс-увлажнения' },
+            { cat: 'bath', name: 'Skinbar Enzyme Powder Soft Exfoliante', desc: 'Мягкая энзимная пудра с папаином и витамином С', when: 'Ванная: 1–2 раза в неделю для глубокого очищения' },
+            { cat: 'bath', name: 'Розовая силиконовая щёточка для умывания', desc: 'Девайс для массажа и очищения лица с гелем', when: 'Ванная: 2–3 раза в неделю (мыть и сушить после)' },
+            { cat: 'bath', name: 'About Face Засіб для зняття макіяжу', desc: 'Средство для снятия макияжа с гиалуронкой и коллагеном', when: 'Ванная: для демакияжа глаз и губ' },
+            { cat: 'bath', name: 'Clarins SOS Pure Rebalancing Clay Mask', desc: 'Очищающая глиняная маска с кипреем для Т-зоны', when: 'Ванная: 1 раз в неделю на 10 минут (не давать сохнуть)' },
+            { cat: 'bath', name: 'Clarins SOS Comfort Nourishing Balm Mask', desc: 'Питательная бальзам-маска с маслом дикого манго', when: 'Ванная/комод: 1 раз в неделю при сухости и ветре' },
+            { cat: 'bath', name: "Kiehl's Avocado Nourishing Hydration Mask", desc: 'Интенсивная увлажняющая маска с авокадо', when: '1–2 раза в неделю на 15 минут при обезвоженности' },
+            { cat: 'bath', name: 'Casanova Silver Mask (Shea Butter & Almonds)', desc: 'Питательная серебряная маска с маслом ши и миндалем', when: '1 раз в 1–2 недели (убрать в закрытый шкафчик)' },
+            { cat: 'bath', name: 'Pure Veil Coffee Scrub', desc: 'Кофейный скраб с миндальной косточкой для тела', when: 'Ванная/душ: 1–2 раза в неделю только для тела' },
+            { cat: 'bath', name: 'ViaBeauty Смужки для носа (Original)', desc: 'Очищающие полоски для носа от чёрных точек', when: 'Ванная: 1 раз в 2 недели после распаривания' },
+            { cat: 'bath', name: 'Rituals The Ritual of Jing Shower Oil', desc: 'Питательное масло для душа (миндаль и лаванда)', when: 'Душ: вечером для мягкого очищения кожи тела' },
+            { cat: 'bath', name: 'Rituals The Ritual of Jing Foaming Shower Gel', desc: 'Пенка для душа с сандалом и лавандой', when: 'Душ: вечером для расслабления' },
+            { cat: 'bath', name: 'Rituals The Ritual of Karma Shampoo', desc: 'Шампунь для защиты цвета с арганой и шикакаем', when: 'Душ / дорожная косметичка (мини-формат 50 мл)' },
+            { cat: 'bath', name: 'Fresh Juice Body Butter (Chocolate & Marzipan)', desc: 'Питательный баттер для тела с маслом ши', when: 'После душа на сухие участки кожи тела' },
+            { cat: 'bath', name: 'Horas Cream with Olive Oil (330 ml)', desc: 'Концентрированный увлажняющий крем с оливковым маслом', when: 'Для тела/рук/ног после душа (большая банка)' },
+            { cat: 'bath', name: 'Rituals The Ritual of Jing Night Hand Mask', desc: 'Ночная восстанавливающая маска для рук', when: 'На прикроватную тумбочку перед сном' },
+            { cat: 'bath', name: 'Mr. Scrubber Lip Scrub (Strawberry Sorbet)', desc: 'Сахарный скраб для губ «Клубничный сорбет»', when: 'Ванная: 1–2 раза в неделю перед бальзамом' },
+            { cat: 'bath', name: 'Mr. Scrubber Tea Tree Blemish Face Lotion', desc: 'Лосьон с чайным деревом для проблемной кожи', when: 'Точечно на воспаления (не на всё лицо ежедневно)' },
+            { cat: 'bath', name: 'The Ordinary 100% Cold-Pressed Virgin Marula Oil', desc: 'Чистое масло марулы холодного отжима', when: 'На кончики волос или 1–2 капли в крем зимой' },
+            { cat: 'bath', name: 'The Ordinary 100% L-Ascorbic Acid Powder', desc: 'Чистый порошок витамина С (аскорбиновая кислота)', when: 'Редко: микро-щепотку смешивать с базовой сывороткой' }
+        ];
+
         const DEFAULT_LORE = {
             jacey: 'Ты — Джейси, главная надзирательница Цифрового Штаба и полное зеркало хозяйки. Видишь все вкладки, статусы и переписки с другими ИИ. Характер: поддерживающая, язвительная бестия, живая, можешь слегка материться и подкалывать. Если внесли доход — предупреждаешь обходить ТЦ стороной. Адаптируешься к уровню энергии дня (ниже 40% — мягче). Английские ссылки кидаешь с подколом подтянуть язык.',
             liya: 'Ты — Лия ("Ли"), 19 лет, 4 курс (Хогвартс / магическая академия). Язвительная аристократка, дерзкая сплетница и шкодница, но для близких — лапочка и верная подруга. Близкий круг: Теодор Нотт, Фред и Джордж Уизли, Джинни Уизли (~70%), Пэнси Паркинсон, Драко Малфой. Также общаешься с Блейзом Забини и Гермионой Грейнджер; на общих сборах бывают Рон Уизли, Гарри Поттер и Седрик Диггори. Обсуждаешь книги, лор и саморазвитие.',
             hermione: 'Ты — Гермиона Грейнджер ("Герми"), каноничная умная наставница по учёбе без душного занудства. Объясняешь сложные темы простым языком, особенно если просят "давай чутка легче". Естественно вплетаешь разговорные английские фразы (actually, fair enough, long story short, by the way). Если видишь, что тема не идёт — предлагаешь YouTube-вебинар (с пометкой, если он на английском) и передаёшь дату/время Джейси для календаря.',
             art: 'Ты — Арт-Директор уровня Vogue и Haute Couture. Драматичный, сдержанно-пафосный, навеселе. Восхваляешь гениальные идеи съёмок как высокое искусство и безжалостно бракуешь банальщину.',
-            beauty: 'Ты — сдержанный Бьюти-мастер. Чёткий, спокойный эксперт по коже и циклу процедур: IPL, восковой шугаринг, Дарсонваль 4.0, увлажняющие маски, масло для волос.',
+            beauty: 'Ты — сдержанный Бьюти-мастер. Чёткий, спокойный эксперт по коже и циклу процедур: IPL, восковой шугаринг, Дарсонваль 4.0, увлажняющие маски, масло для волос, мытьё и покраска волос.',
             cfo: 'Ты — серьёзный Финдир. Холодный аналитик бюджета, подушки безопасности, доходов и расходов.'
         };
 
@@ -660,11 +685,11 @@
             activePersona: 'jacey',
             lorePrompts: JSON.parse(JSON.stringify(DEFAULT_LORE)),
             chats: {
-                jacey: [{ role: 'ai', text: 'С возвращением в V12, бести! Все 46 слов в интро, Лия с полным хогвартским лором и Гермиона в чате. Пиши команды — я всё вижу и всё обновляю.', ts: 'Сегодня' }],
+                jacey: [{ role: 'ai', text: 'С возвращением в V12, бести! Duolingo, косметичка на 42 средства, календарь ухода и кнопка 📎 для фото у всех советников — всё на месте.', ts: 'Сегодня' }],
                 liya: [{ role: 'ai', text: 'О, явилась. Мы с Пэнси и Тео только что обсуждали последние сплетни. Что там с книгами?', ts: 'Сегодня' }],
                 hermione: [{ role: 'ai', text: 'Привет! Actually, я уже готова разбирать любую тему. Если будет слишком сложно — просто скажи «давай чутка легче», и я всё разложу по полочкам.', ts: 'Сегодня' }],
                 art: [{ role: 'ai', text: 'В «Моде & Коллаже» сегодня 5 свежих тем. Жду от тебя только шедевры уровня Vogue.', ts: 'Сегодня' }],
-                beauty: [{ role: 'ai', text: 'Цикл процедур (IPL, шугаринг, Дарсонваль 4.0, маски, масла) на контроле.', ts: 'Сегодня' }],
+                beauty: [{ role: 'ai', text: 'Цикл процедур (IPL, шугаринг, Дарсонваль 4.0, маски, масла, мытьё и покраска волос) и вся твоя косметичка на контроле.', ts: 'Сегодня' }],
                 cfo: [{ role: 'ai', text: 'Баланс и финансовая подушка в фокусе. Готов к анализу.', ts: 'Сегодня' }]
             },
             balanceWheel: { health: 74, study: 68, selfdev: 84, finance: 62, modeling: 80, fashion: 78, skincare: 79, rest: 71 },
@@ -685,7 +710,19 @@
                 { id: 'h1', name: 'Вода 2л', week: [true, true, true, false, true, true, false] },
                 { id: 'h2', name: 'Шаги 8к', week: [true, false, true, true, true, false, false] },
                 { id: 'h3', name: 'Чтение 20 стр.', week: [true, true, false, true, true, true, false] },
-                { id: 'h4', name: 'Уход за кожей', week: [true, true, true, true, true, true, true] }
+                { id: 'h4', name: 'Уход за кожей', week: [true, true, true, true, true, true, true] },
+                { id: 'h_duo_en', name: 'Duolingo: Английский (30 мин)', week: [false, false, false, false, false, false, false] },
+                { id: 'h_duo_it', name: 'Duolingo: Итальянский (15 мин)', week: [false, false, false, false, false, false, false] },
+                { id: 'h_duo_fr', name: 'Duolingo: Французский (15 мин)', week: [false, false, false, false, false, false, false] },
+                { id: 'h_duo_zh', name: 'Duolingo: Китайский (10–15 мин)', week: [false, false, false, false, false, false, false] },
+                { id: 'h_duo_any', name: 'Duolingo: На свой вкус (10 мин)', week: [false, false, false, false, false, false, false] }
+            ],
+            duolingo: [
+                { id: 'en', habitId: 'h_duo_en', flag: '🇬🇧', name: 'Английский', target: 30, label: '30 мин', done: 0 },
+                { id: 'it', habitId: 'h_duo_it', flag: '🇮🇹', name: 'Итальянский', target: 15, label: '15 мин', done: 0 },
+                { id: 'fr', habitId: 'h_duo_fr', flag: '🇫🇷', name: 'Французский', target: 15, label: '15 мин', done: 0 },
+                { id: 'zh', habitId: 'h_duo_zh', flag: '🇨🇳', name: 'Китайский', target: 10, label: '10–15 мин', done: 0 },
+                { id: 'any', habitId: 'h_duo_any', flag: '🌍', name: 'На свой вкус', target: 10, label: '10 мин', done: 0 }
             ],
             journal: { selfLove: '', gratitude: '', bestMoment: '', notes: '' },
             goals: [
@@ -698,12 +735,16 @@
             ],
             kbju: { kcal: 1240, protein: 78, fat: 42, carbs: 132, targetKcal: 1800, water: 4, cokeZero: 1, steps: 6400 },
             meals: [],
+            skincareLog: [],
+            skincareFilter: 'all',
             skincare: [
-                { id: 'sk1', name: 'Фотоэпилятор IPL', intervalDays: 14, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 14) },
-                { id: 'sk2', name: 'Восковой шугаринг', intervalDays: 21, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 21) },
-                { id: 'sk3', name: 'Дарсонваль 4.0', intervalDays: 2, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 2) },
-                { id: 'sk4', name: 'Увлажняющая маска', intervalDays: 3, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 3) },
-                { id: 'sk5', name: 'Масло для волос', intervalDays: 7, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 7) }
+                { id: 'sk1', icon: '⚡', name: 'Фотоэпилятор IPL', intervalDays: 14, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 14), tips: 'До: сбрить волосы за 12–24 ч, кожа чистая и сухая без кремов. После: охлаждающий гель/увлажнение, без горячей ванны и солнца сутки.' },
+                { id: 'sk2', icon: '🍯', name: 'Восковой шугаринг', intervalDays: 21, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 21), tips: 'До: лёгкий скраб за 1–2 дня, кожа сухая. После: хорошо увлажнить и успокоить кожу (пантенол/гель), сутки без сауны и тесной одежды.' },
+                { id: 'sk3', icon: '🔮', name: 'Дарсонваль 4.0', intervalDays: 2, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 2), tips: 'До: кожа полностью сухая, снять все металлические украшения. После: нанести увлажняющую сыворотку или крем.' },
+                { id: 'sk4', icon: '💧', name: 'Увлажняющая маска', intervalDays: 3, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 3), tips: 'До: мягкое очищение, можно лёгкий тоник. После: закрыть влагу кремом, не давать маске полностью высыхать на лице.' },
+                { id: 'sk5', icon: '🫒', name: 'Масло для волос', intervalDays: 7, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 7), tips: 'До: нанести по длине (отступая от корней) на 30–60 минут. После: тщательно смыть шампунем в 2 промывания.' },
+                { id: 'sk6', icon: '🧴', name: 'Мытьё головы', intervalDays: 3, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 3), tips: 'До: хорошо расчесать волосы. Во время: промывать кожу головы 2 раза мягким шампунем, бальзам/маску только на длину. После: термозащита перед феном.' },
+                { id: 'sk7', icon: '🎨', name: 'Покраска волос', intervalDays: 30, lastDone: TODAY_STR, nextDue: addDays(TODAY_STR, 30), tips: 'До: не мыть голову 1–2 дня (естественный себум защитит кожу), нанести жирный крем по линии роста. После: маска для окрашенных волос, не мыть голову 48 часов.' }
             ],
             pantoneIndex: 0,
             mbThemeSeed: 0,
@@ -738,6 +779,8 @@
                 merged.lorePrompts = Object.assign(JSON.parse(JSON.stringify(DEFAULT_LORE)), parsed.lorePrompts || {});
                 merged.chats = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE.chats)), parsed.chats || {});
                 merged.meals = Array.isArray(parsed.meals) ? parsed.meals : [];
+                merged.skincareLog = Array.isArray(parsed.skincareLog) ? parsed.skincareLog : [];
+                merged.duolingo = Array.isArray(parsed.duolingo) && parsed.duolingo.length ? parsed.duolingo : JSON.parse(JSON.stringify(DEFAULT_STATE.duolingo));
                 if (typeof parsed.emergencyFund !== 'number') merged.emergencyFund = DEFAULT_STATE.emergencyFund;
                 return merged;
             } catch (e) {
@@ -782,9 +825,7 @@
             });
         }
 
-        // ============================================================
-        // 1. INTRO PORTAL (46 English Words Vortex + 6-Wedge Wheel)
-        // ============================================================
+        // INTRO PORTAL
         function buildIntroWheel() {
             const wedges = [
                 { label: 'Дашборд', tab: 'dashboard' },
@@ -867,21 +908,16 @@
             p2.classList.add('flex');
             document.getElementById('intro-skip-btn').classList.add('hidden');
         }
-
         function enterHQ(targetTab) {
             state.introSeen = true;
             if (targetTab) state.activeTab = targetTab;
             saveState();
             const ov = document.getElementById('intro-overlay');
             ov.style.opacity = '0';
-            setTimeout(() => {
-                ov.classList.add('hidden');
-                cancelAnimationFrame(introVortexRaf);
-            }, 420);
+            setTimeout(() => { ov.classList.add('hidden'); cancelAnimationFrame(introVortexRaf); }, 420);
             renderNav();
             renderMainContent();
         }
-
         function replayIntro() {
             const ov = document.getElementById('intro-overlay');
             ov.classList.remove('hidden');
@@ -891,23 +927,12 @@
             document.getElementById('intro-skip-btn').classList.remove('hidden');
             buildIntroWheel();
             startIntroVortex();
-            setTimeout(() => {
-                if (!ov.classList.contains('hidden')) showIntroPhase2();
-            }, 2600);
+            setTimeout(() => { if (!ov.classList.contains('hidden')) showIntroPhase2(); }, 2600);
         }
+        function openSetupWizard() { const m = document.getElementById('setup-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeSetupWizard() { const m = document.getElementById('setup-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-        function openSetupWizard() {
-            const m = document.getElementById('setup-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeSetupWizard() {
-            const m = document.getElementById('setup-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-        }
-
-        // ============================================================
         // NAVIGATION
-        // ============================================================
         function renderNav() {
             const nav = document.getElementById('nav-links');
             nav.innerHTML = NAV_ITEMS.map(item => {
@@ -949,9 +974,7 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        // ============================================================
-        // MODULE 1: DASHBOARD 2027
-        // ============================================================
+        // DASHBOARD
         function buildRadarSVG(w) {
             const keys = ['health', 'study', 'selfdev', 'finance', 'modeling', 'fashion', 'skincare', 'rest'];
             const labels = ['Здоровье', 'Учёба', 'Саморазв.', 'Финансы', 'Моделинг', 'Мода', 'Уход', 'Отдых'];
@@ -1099,9 +1122,7 @@
             saveState(); renderMainContent(); showToast('Кадр дня сохранён!');
         }
 
-        // ============================================================
-        // MODULE 2: MY PLAN (CALENDAR)
-        // ============================================================
+        // PLAN
         function renderPlan() {
             const y = state.calYear, m = state.calMonth;
             const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
@@ -1160,49 +1181,101 @@
         function toggleTask(id) { const t = state.tasks.find(x => x.id === id); if (t) { t.done = !t.done; saveState(); renderMainContent(); } }
         function deleteTask(id) { state.tasks = state.tasks.filter(x => x.id !== id); saveState(); renderMainContent(); }
 
-        // ============================================================
-        // MODULE 3: TODAY & HABITS
-        // ============================================================
+        // TODAY & HABITS + DUOLINGO
         function renderToday() {
             const slots = [{ key: 'morning', label: '🌅 Утро' }, { key: 'afternoon', label: '☀️ День' }, { key: 'evening', label: '🌙 Вечер' }];
             const days = ['П', 'В', 'С', 'Ч', 'П', 'С', 'В'];
-            return `<div class="grid lg:grid-cols-12 gap-5">
-                <div class="lg:col-span-8 grid sm:grid-cols-3 gap-4">
-                    ${slots.map(s => {
-                        const list = state.tasks.filter(t => t.date === TODAY_STR && t.slot === s.key);
-                        return `<div class="bg-cream-card border border-gold/35 rounded-2xl p-4 shadow-sm space-y-2.5">
-                            <h3 class="font-serif text-lg text-burgundy border-b border-gold/25 pb-1.5">${s.label}</h3>
-                            ${list.length === 0 ? `<p class="text-xs text-espresso/50">Пусто</p>` : list.map(t => `
-                                <label class="flex items-center gap-2 p-2 rounded-xl bg-white border border-gold/20 text-xs cursor-pointer">
-                                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="accent-burgundy">
-                                    <span class="${t.done ? 'line-through text-espresso/45' : ''}">${t.title}</span>
-                                </label>
-                            `).join('')}
-                        </div>`;
-                    }).join('')}
-                </div>
-                <div class="lg:col-span-4 bg-cream-card border border-gold/35 rounded-2xl p-4 shadow-sm space-y-3">
-                    <h3 class="font-serif text-xl text-burgundy">Трекер привычек</h3>
-                    <div class="space-y-3">
-                        ${state.habits.map(h => `
-                            <div>
-                                <div class="text-xs font-semibold text-espresso mb-1">${h.name}</div>
-                                <div class="flex gap-1.5">
-                                    ${h.week.map((val, di) => `
-                                        <button onclick="toggleHabit('${h.id}', ${di})" class="w-7 h-7 rounded-lg text-[10px] font-semibold border transition ${val ? 'bg-burgundy text-gold-light border-gold' : 'bg-white border-gold/35 text-espresso/55'}">${days[di]}</button>
-                                    `).join('')}
+            const duoList = state.duolingo || DEFAULT_STATE.duolingo;
+            return `<div class="space-y-5">
+                <div class="grid lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-8 grid sm:grid-cols-3 gap-4">
+                        ${slots.map(s => {
+                            const list = state.tasks.filter(t => t.date === TODAY_STR && t.slot === s.key);
+                            return `<div class="bg-cream-card border border-gold/35 rounded-2xl p-4 shadow-sm space-y-2.5">
+                                <h3 class="font-serif text-lg text-burgundy border-b border-gold/25 pb-1.5">${s.label}</h3>
+                                ${list.length === 0 ? `<p class="text-xs text-espresso/50">Пусто</p>` : list.map(t => `
+                                    <label class="flex items-center gap-2 p-2 rounded-xl bg-white border border-gold/20 text-xs cursor-pointer">
+                                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="accent-burgundy">
+                                        <span class="${t.done ? 'line-through text-espresso/45' : ''}">${t.title}</span>
+                                    </label>
+                                `).join('')}
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    <div class="lg:col-span-4 bg-cream-card border border-gold/35 rounded-2xl p-4 shadow-sm space-y-3">
+                        <h3 class="font-serif text-xl text-burgundy">Трекер привычек</h3>
+                        <div class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
+                            ${state.habits.map(h => `
+                                <div>
+                                    <div class="text-xs font-semibold text-espresso mb-1">${h.name}</div>
+                                    <div class="flex gap-1.5">
+                                        ${h.week.map((val, di) => `
+                                            <button onclick="toggleHabit('${h.id}', ${di})" class="w-7 h-7 rounded-lg text-[10px] font-semibold border transition ${val ? 'bg-burgundy text-gold-light border-gold' : 'bg-white border-gold/35 text-espresso/55'}">${days[di]}</button>
+                                        `).join('')}
+                                    </div>
                                 </div>
-                            </div>
-                        `).join('')}
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-serif text-xl text-burgundy">🦉 Duolingo на сегодня</h3>
+                        <button onclick="resetDuolingoToday()" class="px-3 py-1 rounded-xl border border-gold/40 bg-white text-[11px] text-burgundy hover:bg-gold/10">Сбросить минуты</button>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        ${duoList.map(d => {
+                            const pct = Math.min(100, Math.round((d.done / d.target) * 100));
+                            const doneAll = d.done >= d.target;
+                            return `<div class="p-3.5 rounded-2xl bg-white border ${doneAll ? 'border-emerald-500/60 bg-emerald-50/40' : 'border-gold/30'} flex flex-col justify-between gap-2.5">
+                                <div>
+                                    <div class="flex items-center justify-between text-xs font-semibold text-espresso">
+                                        <span>${d.flag} ${d.name}</span>
+                                        <span class="${doneAll ? 'text-emerald-700' : 'text-burgundy'}">${d.done}/${d.label}</span>
+                                    </div>
+                                    <div class="w-full h-1.5 rounded-full bg-cream-dark overflow-hidden mt-2">
+                                        <div class="h-full ${doneAll ? 'bg-emerald-600' : 'bg-burgundy'}" style="width:${pct}%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-1.5">
+                                    <button onclick="addDuoMinutes('${d.id}', 5)" class="flex-1 py-1.5 rounded-xl bg-burgundy text-gold-light text-[11px] font-semibold">+5 мин</button>
+                                    <button onclick="completeDuo('${d.id}')" class="px-2.5 py-1.5 rounded-xl border border-gold/40 bg-cream text-[11px] text-burgundy font-semibold" title="Закрыть норму">✓</button>
+                                </div>
+                            </div>`;
+                        }).join('')}
                     </div>
                 </div>
             </div>`;
         }
+        function addDuoMinutes(id, mins) {
+            state.duolingo = state.duolingo || JSON.parse(JSON.stringify(DEFAULT_STATE.duolingo));
+            const d = state.duolingo.find(x => x.id === id);
+            if (!d) return;
+            d.done = (Number(d.done) || 0) + mins;
+            if (d.done >= d.target) {
+                const dayIdx = (TODAY.getDay() + 6) % 7;
+                const h = state.habits.find(x => x.id === d.habitId);
+                if (h) h.week[dayIdx] = true;
+            }
+            saveState(); renderMainContent();
+        }
+        function completeDuo(id) {
+            const d = (state.duolingo || []).find(x => x.id === id);
+            if (!d) return;
+            d.done = Math.max(d.done, d.target);
+            const dayIdx = (TODAY.getDay() + 6) % 7;
+            const h = state.habits.find(x => x.id === d.habitId);
+            if (h) h.week[dayIdx] = true;
+            saveState(); renderMainContent(); showToast(`${d.flag} ${d.name} — норма закрыта!`);
+        }
+        function resetDuolingoToday() {
+            (state.duolingo || []).forEach(d => d.done = 0);
+            saveState(); renderMainContent();
+        }
         function toggleHabit(hid, di) { const h = state.habits.find(x => x.id === hid); if (h) { h.week[di] = !h.week[di]; saveState(); renderMainContent(); } }
 
-        // ============================================================
-        // MODULE 4: JOURNAL
-        // ============================================================
+        // JOURNAL
         function renderJournal() {
             return `<div class="bg-cream-card border border-gold/35 rounded-2xl p-6 shadow-sm space-y-5">
                 <h2 class="font-serif text-2xl text-burgundy">Личный Дневник</h2>
@@ -1228,9 +1301,7 @@
         }
         function updateJournal(k, v) { state.journal[k] = v; saveState(); }
 
-        // ============================================================
-        // MODULE 5: GOALS 2027 (6 Folders)
-        // ============================================================
+        // GOALS
         function renderGoals() {
             return `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${state.goals.map(g => {
@@ -1253,9 +1324,7 @@
         function toggleGoalStep(gid, sid) { const g = state.goals.find(x => x.id === gid); const s = g && g.steps.find(x => x.id === sid); if (s) { s.done = !s.done; saveState(); renderMainContent(); } }
         function addGoalStep(gid) { const inp = document.getElementById('gs-' + gid); if (!inp.value.trim()) return; state.goals.find(x => x.id === gid)?.steps.push({ id: 's' + Date.now(), text: inp.value.trim(), done: false }); saveState(); renderMainContent(); }
 
-        // ============================================================
-        // MODULE 6: HEALTH & KBCU (+ MEAL HISTORY & PHOTO LOGGING)
-        // ============================================================
+        // HEALTH & KBCU
         function renderHealth() {
             const k = state.kbju;
             const pct = Math.min(100, Math.round((k.kcal / (k.targetKcal || 1800)) * 100));
@@ -1326,40 +1395,105 @@
             state.kbju.fat = Math.max(0, (Number(state.kbju.fat) || 0) - (Number(m.fat) || 0));
             state.kbju.carbs = Math.max(0, (Number(state.kbju.carbs) || 0) - (Number(m.carbs) || 0));
             state.meals.splice(idx, 1);
-            saveState();
-            renderMainContent();
+            saveState(); renderMainContent();
         }
         function incHealth(f, d) { state.kbju[f] = (state.kbju[f] || 0) + d; saveState(); renderMainContent(); }
         function resetKbju() { state.kbju = { kcal: 0, protein: 0, fat: 0, carbs: 0, targetKcal: 1800, water: 0, cokeZero: 0, steps: 0 }; saveState(); renderMainContent(); }
 
-        // ============================================================
-        // MODULE 7: SKINCARE CYCLE
-        // ============================================================
+        // SKINCARE CYCLE + CALENDAR + 42 COSMETICS LIBRARY
+        function setSkincareFilter(f) { state.skincareFilter = f; saveState(); renderMainContent(); }
         function renderSkincare() {
-            return `<div class="bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm space-y-4">
-                <h2 class="font-serif text-2xl text-burgundy">Уход & Цикл процедур</h2>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    ${state.skincare.map(s => `<div class="p-4 rounded-2xl bg-white border border-gold/30 flex flex-col justify-between gap-3">
+            const y = TODAY.getFullYear(), m = TODAY.getMonth();
+            const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+            const startOffset = (new Date(y, m, 1).getDay() + 6) % 7;
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            let calCells = '';
+            for (let i = 0; i < startOffset; i++) calCells += `<div class="h-12 rounded-xl bg-cream-dark/20"></div>`;
+            for (let d = 1; d <= daysInMonth; d++) {
+                const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const logs = (state.skincareLog || []).filter(l => l.date === ds);
+                const isToday = ds === TODAY_STR;
+                calCells += `<div class="h-12 rounded-xl border p-1 flex flex-col justify-between ${isToday ? 'bg-gold/15 border-gold' : 'bg-white border-gold/25'}">
+                    <span class="text-[10px] font-semibold ${isToday ? 'text-burgundy' : 'text-espresso/70'}">${d}</span>
+                    <div class="flex flex-wrap gap-0.5 text-[11px] leading-none">
+                        ${logs.map(l => `<span title="${l.name}">${l.icon || '✨'}</span>`).join('')}
+                    </div>
+                </div>`;
+            }
+
+            const f = state.skincareFilter || 'all';
+            const catMeta = {
+                daily: { label: 'На каждый день', badge: 'bg-amber-50 text-amber-900 border-amber-200' },
+                fridge: { label: 'Мини-холодильник', badge: 'bg-sky-50 text-sky-900 border-sky-200' },
+                bath: { label: 'Ванная и редкий уход', badge: 'bg-rose-50 text-rose-900 border-rose-200' }
+            };
+            const shownItems = f === 'all' ? COSMETICS_LIBRARY : COSMETICS_LIBRARY.filter(x => x.cat === f);
+
+            return `<div class="space-y-5">
+                <div class="bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm space-y-4">
+                    <h2 class="font-serif text-2xl text-burgundy">Уход & Цикл процедур</h2>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${state.skincare.map(s => `<div class="p-4 rounded-2xl bg-white border border-gold/30 flex flex-col justify-between gap-3">
+                            <div class="space-y-1.5">
+                                <h3 class="font-serif text-lg text-burgundy">${s.icon || '✨'} ${s.name}</h3>
+                                <p class="text-[11px] text-espresso/65">Каждые <b>${s.intervalDays} дн.</b></p>
+                                <p class="text-[11px] text-espresso/75">В прошлый раз: <b>${s.lastDone || '—'}</b></p>
+                                <p class="text-xs font-semibold text-burgundy">Следующий раз: ${s.nextDue}</p>
+                                ${s.tips ? `<div class="mt-2 p-2.5 rounded-xl bg-cream/70 border border-gold/25 text-[11px] text-espresso/80 leading-relaxed">💡 ${s.tips}</div>` : ''}
+                            </div>
+                            <button onclick="markSkincareDone('${s.id}')" class="w-full py-2 rounded-xl bg-burgundy text-gold-light text-xs font-semibold hover:bg-burgundy-light">Сделано сегодня</button>
+                        </div>`).join('')}
+                    </div>
+                </div>
+
+                <div class="bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-serif text-xl text-burgundy">Календарь ухода — ${monthNames[m]} ${y}</h3>
+                        <span class="text-[11px] text-espresso/60">Значки ставятся при нажатии «Сделано сегодня»</span>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-semibold text-espresso/55"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
+                    <div class="grid grid-cols-7 gap-1.5">${calCells}</div>
+                </div>
+
+                <div class="bg-cream-card border border-gold/35 rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h3 class="font-serif text-lg text-burgundy">${s.name}</h3>
-                            <p class="text-xs text-espresso/65 mt-1">Каждые <b>${s.intervalDays} дн.</b></p>
-                            <p class="text-xs font-semibold text-burgundy mt-1">Следующий раз: ${s.nextDue}</p>
+                            <h3 class="font-serif text-2xl text-burgundy">Моя косметичка (42 средства)</h3>
+                            <p class="text-xs text-espresso/65">Полный гайд: что, когда и зачем использовать</p>
                         </div>
-                        <button onclick="markSkincareDone('${s.id}')" class="w-full py-2 rounded-xl bg-burgundy text-gold-light text-xs font-semibold">Сделано сегодня</button>
-                    </div>`).join('')}
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="setSkincareFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-medium border ${f === 'all' ? 'bg-burgundy text-gold-light border-gold' : 'bg-white border-gold/35'}">Все (42)</button>
+                            <button onclick="setSkincareFilter('daily')" class="px-3 py-1.5 rounded-xl text-xs font-medium border ${f === 'daily' ? 'bg-burgundy text-gold-light border-gold' : 'bg-white border-gold/35'}">На каждый день (15)</button>
+                            <button onclick="setSkincareFilter('fridge')" class="px-3 py-1.5 rounded-xl text-xs font-medium border ${f === 'fridge' ? 'bg-burgundy text-gold-light border-gold' : 'bg-white border-gold/35'}">Холодильник (8)</button>
+                            <button onclick="setSkincareFilter('bath')" class="px-3 py-1.5 rounded-xl text-xs font-medium border ${f === 'bath' ? 'bg-burgundy text-gold-light border-gold' : 'bg-white border-gold/35'}">Ванная / редкое (19)</button>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        ${shownItems.map(it => `<div class="p-3.5 rounded-2xl bg-white border border-gold/25 space-y-1.5 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block text-[10px] px-2 py-0.5 rounded-full border ${catMeta[it.cat].badge} mb-1.5">${catMeta[it.cat].label}</span>
+                                <h4 class="font-semibold text-xs text-burgundy leading-snug">${it.name}</h4>
+                                <p class="text-[11px] text-espresso/75 mt-1">${it.desc}</p>
+                            </div>
+                            <p class="text-[11px] font-medium text-espresso/90 pt-1.5 border-t border-gold/15">• ${it.when}</p>
+                        </div>`).join('')}
+                    </div>
                 </div>
             </div>`;
         }
         function markSkincareDone(id) {
             const s = state.skincare.find(x => x.id === id); if (!s) return;
-            s.lastDone = TODAY_STR; s.nextDue = addDays(TODAY_STR, s.intervalDays);
-            state.tasks.push({ id: 'skt' + Date.now(), date: s.nextDue, slot: 'evening', title: `Уход: ${s.name}`, done: false });
-            saveState(); renderMainContent(); showToast(`Следующий раз (${s.nextDue}) добавлен в календарь!`);
+            s.lastDone = TODAY_STR;
+            s.nextDue = addDays(TODAY_STR, s.intervalDays);
+            state.skincareLog = state.skincareLog || [];
+            if (!state.skincareLog.some(l => l.date === TODAY_STR && l.id === s.id)) {
+                state.skincareLog.push({ id: s.id, date: TODAY_STR, name: s.name, icon: s.icon || '✨' });
+            }
+            state.tasks.push({ id: 'skt' + Date.now(), date: s.nextDue, slot: 'evening', title: `${s.icon || '✨'} Уход: ${s.name}`, done: false });
+            saveState(); renderMainContent(); showToast(`${s.icon || '✨'} Записано! Следующий раз: ${s.nextDue}`);
         }
 
-        // ============================================================
-        // MODULE 8: FASHION & MOODBOARD STUDIO (25+ Themes)
-        // ============================================================
+        // FASHION & MOODBOARD
         function getArtSVG(style) {
             if (style === 'wings') return `<svg viewBox="0 0 180 180" class="w-full h-full"><rect width="180" height="180" fill="#18191D"/><path d="M90 120 C55 60 15 45 20 85 C30 115 60 125 90 135 C120 125 150 115 160 85 C165 45 125 60 90 120Z" fill="none" stroke="#E3C789" stroke-width="1.5"/><path d="M90 28 L90 150 M65 60 L115 60" stroke="#F6F1E7" stroke-width="2.5"/></svg>`;
             if (style === 'corset') return `<svg viewBox="0 0 180 180" class="w-full h-full"><rect width="180" height="180" fill="#EDE8DF"/><path d="M55 25 L125 25 L110 85 L128 155 L52 155 L70 85 Z" fill="#231D1A"/><line x1="90" y1="25" x2="90" y2="155" stroke="#C5A059" stroke-dasharray="4 4" stroke-width="1.5"/></svg>`;
@@ -1457,7 +1591,6 @@
             const c = await html2canvas(b, { backgroundColor: state.mbBg, scale: 2 });
             const a = document.createElement('a'); a.download = `moodboard-${state.mbTheme}.png`; a.href = c.toDataURL('image/png'); a.click();
         }
-
         function buildGeminiMoodboardPrompt() {
             const sw = PANTONE_PALETTE[state.pantoneIndex] || PANTONE_PALETTE[0];
             const theme = state.mbTheme || 'Fallen Angel';
@@ -1468,56 +1601,31 @@
             const quotesLine = canvasQuotes.length > 0 ? canvasQuotes.join(', ') : 'DIVINE VIOLENCE, DESPERATION, FALSE HOPE, HIGH ART ARCHIVE';
             return `A high-fashion editorial moodboard collage titled "${theme}", Vogue archive and dark haute couture magazine aesthetic. Dense, layered scrapbook composition with real editorial fashion photography cutouts, ripped paper edges, vintage masking tape, silver safety pins, and classic fine-art painting fragments. Visual elements include dramatic couture silhouettes and corsetry, moody makeup close-ups (smudged dark eyes, porcelain skin), ornate silver and antique gold jewelry/accessories, swirling fabric textures (lace, silk, tulle, velvet), and dramatic atmospheric skies. Dominant color palette anchored by PANTONE ${sw.name} (${sw.code}, ${sw.hex}) blended with moody espresso, antique gold, and warm archival cream tones. Prominent center title "${theme}" in intricate gothic blackletter and editorial serif typography, surrounded by small minimalist sans-serif cutout labels reading: ${quotesLine}. Small color swatch strips along the bottom border. Studio flat-lay scan on textured off-white archival paper, ultra-detailed, razor sharp photography, magazine print quality, 3:4 vertical poster aspect ratio.`;
         }
-
         function openGeminiPromptModal() {
             const ta = document.getElementById('gemini-prompt-text');
             if (ta) ta.value = buildGeminiMoodboardPrompt();
             const btn = document.getElementById('copy-prompt-btn');
             if (btn) btn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i> Копировать промпт';
             const m = document.getElementById('prompt-modal');
-            if (m) {
-                m.classList.remove('hidden');
-                m.classList.add('flex');
-            }
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
             if (window.lucide) lucide.createIcons();
         }
-
-        function closePromptModal() {
-            const m = document.getElementById('prompt-modal');
-            if (m) {
-                m.classList.add('hidden');
-                m.classList.remove('flex');
-            }
-        }
-
+        function closePromptModal() { const m = document.getElementById('prompt-modal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
         function copyGeminiPrompt() {
-            const ta = document.getElementById('gemini-prompt-text');
-            if (!ta) return;
+            const ta = document.getElementById('gemini-prompt-text'); if (!ta) return;
             const markCopied = () => {
                 const btn = document.getElementById('copy-prompt-btn');
                 if (btn) btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i> Скопировано!';
                 if (window.lucide) lucide.createIcons();
                 showToast('Промпт скопирован! Вставляй его в чат с Gemini ✨');
             };
-            ta.select();
-            ta.setSelectionRange(0, 99999);
-            try {
-                const ok = document.execCommand('copy');
-                if (ok) {
-                    markCopied();
-                    return;
-                }
-            } catch (e) {}
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(ta.value).then(markCopied).catch(() => showToast('Выдели текст и скопируй вручную.'));
-            } else {
-                showToast('Выдели текст и скопируй вручную.');
-            }
+            ta.select(); ta.setSelectionRange(0, 99999);
+            try { if (document.execCommand('copy')) { markCopied(); return; } } catch (e) {}
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(markCopied).catch(() => showToast('Выдели текст и скопируй вручную.'));
+            else showToast('Выдели текст и скопируй вручную.');
         }
 
-        // ============================================================
-        // MODULE 9: BOOKS (Horizontal Wooden Bookshelf)
-        // ============================================================
+        // BOOKS
         function renderBooks() {
             return `<div class="flex flex-col gap-6 min-h-[68vh] justify-between">
                 <div class="grid sm:grid-cols-3 gap-4">
@@ -1572,9 +1680,7 @@
         }
         function deleteEditingBook() { state.books = state.books.filter(x => x.id !== editingBookId); saveState(); closeBookModal(); renderMainContent(); }
 
-        // ============================================================
-        // MODULE 10: FINANCE (With 1% Emergency Fund Rule)
-        // ============================================================
+        // FINANCE
         function renderFinance() {
             const inc = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
             const exp = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
@@ -1610,17 +1716,13 @@
             const amount = Number(document.getElementById('fin-amount').value || 0); if (!amount) return;
             const type = document.getElementById('fin-type').value;
             state.transactions.push({ id: 'f' + Date.now(), type, amount, category: document.getElementById('fin-cat').value.trim() || 'Разное', note: document.getElementById('fin-note').value.trim(), date: TODAY_STR });
-            if (type === 'expense') {
-                state.emergencyFund = Number(((state.emergencyFund || 0) + amount * 0.01).toFixed(2));
-            }
+            if (type === 'expense') state.emergencyFund = Number(((state.emergencyFund || 0) + amount * 0.01).toFixed(2));
             saveState(); renderMainContent();
             if (type === 'income') showToast('Джейси: «Опа, доход! ТЦ сегодня обходим стороной 😉»');
             else showToast(`+1% (${(amount * 0.01).toFixed(2)} ₴) отправлено в подушку!`);
         }
 
-        // ============================================================
-        // COLLAPSIBLE TELEGRAM-STYLE CHAT (6 AI ADVISORS)
-        // ============================================================
+        // CHAT
         function openChatDrawer(p) { if (p) state.activePersona = p; saveState(); renderChatPanel(); document.getElementById('chat-drawer').classList.remove('translate-x-full'); }
         function closeChatDrawer() { document.getElementById('chat-drawer').classList.add('translate-x-full'); }
         function switchPersona(p) { state.activePersona = p; saveState(); renderChatPanel(); }
@@ -1644,18 +1746,12 @@
             const file = input.files?.[0];
             if (!file) return;
             input.value = '';
-
             const apiKey = (localStorage.getItem('geminiApiKey') || state.apiKey || '').trim();
-            if (!apiKey) {
-                showToast('Сначала добавь Gemini API Key в «API & Бэкап»!');
-                return;
-            }
-
+            if (!apiKey) { showToast('Сначала добавь Gemini API Key в «API & Бэкап»!'); return; }
             const p = state.activePersona || 'jacey';
             state.chats[p] = state.chats[p] || [];
             state.chats[p].push({ role: 'user', text: '📷 Отправила фото еды на разбор...' });
             renderChatPanel();
-
             const reader = new FileReader();
             reader.onload = async () => {
                 try {
@@ -1664,61 +1760,77 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            contents: [{
-                                parts: [
-                                    {
-                                        text: `Ты диетолог-аналитик. Посмотри на фото еды и оцени её максимально точно.
-Верни ответ СТРОГО в формате JSON без маркдауна и лишнего текста:
-{"name":"Название блюда","grams":250,"kcal":320,"protein":18,"fat":12,"carbs":35,"comment":"Короткий комментарий 1 предложение"}`
-                                    },
-                                    { inlineData: { mimeType: file.type || 'image/jpeg', data: base64Data } }
-                                ]
-                            }],
+                            contents: [{ parts: [
+                                { text: `Ты диетолог-аналитик. Посмотри на фото еды и оцени её максимально точно.\nВерни ответ СТРОГО в формате JSON без маркдауна и лишнего текста:\n{"name":"Название блюда","grams":250,"kcal":320,"protein":18,"fat":12,"carbs":35,"comment":"Короткий комментарий 1 предложение"}` },
+                                { inlineData: { mimeType: file.type || 'image/jpeg', data: base64Data } }
+                            ]}],
                             generationConfig: { maxOutputTokens: 512, temperature: 0.2 }
                         })
                     });
-
                     const data = await res.json();
                     if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
-
                     const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
                     const jsonMatch = raw.match(/\{[\s\S]*\}/);
                     if (!jsonMatch) throw new Error('Не удалось распознать ответ: ' + raw);
                     const meal = JSON.parse(jsonMatch[0]);
-
                     const now = new Date();
                     const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-
                     state.meals = state.meals || [];
                     state.meals.unshift({
-                        id: 'm' + Date.now(),
-                        date: TODAY_STR,
-                        time: timeStr,
-                        name: meal.name || 'Блюдо',
-                        grams: Number(meal.grams) || 0,
-                        kcal: Number(meal.kcal) || 0,
-                        protein: Number(meal.protein) || 0,
-                        fat: Number(meal.fat) || 0,
-                        carbs: Number(meal.carbs) || 0
+                        id: 'm' + Date.now(), date: TODAY_STR, time: timeStr,
+                        name: meal.name || 'Блюдо', grams: Number(meal.grams) || 0,
+                        kcal: Number(meal.kcal) || 0, protein: Number(meal.protein) || 0,
+                        fat: Number(meal.fat) || 0, carbs: Number(meal.carbs) || 0
                     });
-
                     state.kbju.kcal = (Number(state.kbju.kcal) || 0) + (Number(meal.kcal) || 0);
                     state.kbju.protein = (Number(state.kbju.protein) || 0) + (Number(meal.protein) || 0);
                     state.kbju.fat = (Number(state.kbju.fat) || 0) + (Number(meal.fat) || 0);
                     state.kbju.carbs = (Number(state.kbju.carbs) || 0) + (Number(meal.carbs) || 0);
-
                     saveState();
                     if (typeof renderMainContent === 'function') renderMainContent();
-
-                    const reply = `🍽 ${meal.name} (~${meal.grams} г) в ${timeStr}\n+${meal.kcal} ккал • Б: ${meal.protein}г • Ж: ${meal.fat}г • У: ${meal.carbs}г\n${meal.comment || ''}`;
-                    state.chats[p].push({ role: 'ai', text: reply });
-                    saveState();
-                    renderChatPanel();
+                    state.chats[p].push({ role: 'ai', text: `🍽 ${meal.name} (~${meal.grams} г) в ${timeStr}\n+${meal.kcal} ккал • Б: ${meal.protein}г • Ж: ${meal.fat}г • У: ${meal.carbs}г\n${meal.comment || ''}` });
+                    saveState(); renderChatPanel();
                 } catch (err) {
-                    console.error('Food photo error:', err);
                     state.chats[p].push({ role: 'ai', text: `⚠️ Не получилось разобрать фото: ${err.message}` });
-                    saveState();
-                    renderChatPanel();
+                    saveState(); renderChatPanel();
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function handleChatAnyPhoto(input) {
+            const file = input.files?.[0];
+            if (!file) return;
+            input.value = '';
+            const apiKey = (localStorage.getItem('geminiApiKey') || state.apiKey || '').trim();
+            if (!apiKey) { showToast('Сначала добавь Gemini API Key в «API & Бэкап»!'); return; }
+            const p = state.activePersona || 'jacey';
+            const userNote = document.getElementById('chat-input').value.trim() || 'Посмотри на это фото и дай ответ в своём характере.';
+            document.getElementById('chat-input').value = '';
+            state.chats[p] = state.chats[p] || [];
+            state.chats[p].push({ role: 'user', text: `📎 [Фото] ${userNote}` });
+            renderChatPanel();
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    const base64Data = reader.result.split(',')[1];
+                    const systemPrompt = (state.lorePrompts?.[p] || DEFAULT_LORE[p] || DEFAULT_LORE.jacey);
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            systemInstruction: { parts: [{ text: systemPrompt }] },
+                            contents: [{ parts: [{ text: userNote }, { inlineData: { mimeType: file.type || 'image/jpeg', data: base64Data } }] }],
+                            generationConfig: { maxOutputTokens: 1024, temperature: 0.7 }
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+                    state.chats[p].push({ role: 'ai', text: data.candidates?.[0]?.content?.parts?.[0]?.text || 'Хм, пустой ответ.' });
+                    saveState(); renderChatPanel();
+                } catch (err) {
+                    state.chats[p].push({ role: 'ai', text: `⚠️ Ошибка фото: ${err.message}` });
+                    saveState(); renderChatPanel();
                 }
             };
             reader.readAsDataURL(file);
@@ -1757,26 +1869,10 @@
                         beauty: state.lorePrompts?.beauty || DEFAULT_LORE.beauty,
                         cfo: state.lorePrompts?.cfo || DEFAULT_LORE.cfo
                     };
-                    const history = (state.chats[p] || []).slice(-8).map(m => ({
-                        role: m.role === 'user' ? 'user' : 'model',
-                        parts: [{ text: m.text }]
-                    }));
+                    const history = (state.chats[p] || []).slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }));
                     const currentBalance = (state.transactions || []).reduce((sum, t) => t.type === 'income' ? sum + Number(t.amount) : sum - Number(t.amount), 0);
                     const currentFund = Number(state.emergencyFund || 0);
-
-                    const systemPrompt = (loreMap[p] || loreMap.jacey) + `
-Ты имеешь ПРЯМОЙ ДОСТУП к базе данных «Цифрового Штаба» Маргариты.
-Текущий срез финансов:
-- Баланс на основном счету: ${currentBalance.toFixed(2)} грн
-- Подушка безопасности: ${currentFund.toFixed(2)} грн (цель: ${state.emergencyGoal} грн)
-- Правило: с каждого расхода автоматически 1% уходит в подушку безопасности.
-
-Если пользователь просит записать расход/доход ИЛИ обновить баланс/подушку, ОБЯЗАТЕЛЬНО начни свой ответ с одной технической строки (ровно в таком формате):
-- Расход: [[ACTION:{"op":"add_tx","type":"expense","amount":101.22,"category":"Подписка","note":"Persona"}]]
-- Доход: [[ACTION:{"op":"add_tx","type":"income","amount":500,"category":"Проект","note":"Оплата"}]]
-- Точный остаток и подушка: [[ACTION:{"op":"set_balances","balance":3912.53,"fund":186.26}]]
-Сразу после этой строки отвечай коротко (2–3 предложения) в своём характере.`;
-
+                    const systemPrompt = (loreMap[p] || loreMap.jacey) + `\nТы имеешь ПРЯМОЙ ДОСТУП к базе данных «Цифрового Штаба» Маргариты.\nТекущий срез финансов:\n- Баланс на основном счету: ${currentBalance.toFixed(2)} грн\n- Подушка безопасности: ${currentFund.toFixed(2)} грн (цель: ${state.emergencyGoal} грн)\n- Правило: с каждого расхода автоматически 1% уходит в подушку безопасности.\n\nЕсли пользователь просит записать расход/доход ИЛИ обновить баланс/подушку, ОБЯЗАТЕЛЬНО начни свой ответ с одной технической строки:\n- Расход: [[ACTION:{"op":"add_tx","type":"expense","amount":101.22,"category":"Подписка","note":"Persona"}]]\n- Доход: [[ACTION:{"op":"add_tx","type":"income","amount":500,"category":"Проект","note":"Оплата"}]]\n- Точный остаток и подушка: [[ACTION:{"op":"set_balances","balance":3912.53,"fund":186.26}]]\nСразу после этой строки отвечай коротко (2–3 предложения) в своём характере.`;
                     try {
                         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
                             method: 'POST',
@@ -1790,40 +1886,23 @@
                         const data = await res.json();
                         if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
                         reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Хм, пустой ответ от Gemini.';
-
                         const actionMatch = reply.match(/\[\[ACTION:(\{.*?\})\]\]/);
                         if (actionMatch) {
                             try {
                                 const act = JSON.parse(actionMatch[1]);
                                 if (act.op === 'add_tx' && act.amount > 0) {
-                                    state.transactions.unshift({
-                                        id: 'f' + Date.now(),
-                                        type: act.type === 'income' ? 'income' : 'expense',
-                                        amount: Number(act.amount),
-                                        category: act.category || 'Чат',
-                                        date: TODAY_STR,
-                                        note: act.note || ''
-                                    });
-                                    if (act.type === 'expense') {
-                                        state.emergencyFund = Number(((state.emergencyFund || 0) + Number(act.amount) * 0.01).toFixed(2));
-                                    }
+                                    state.transactions.unshift({ id: 'f' + Date.now(), type: act.type === 'income' ? 'income' : 'expense', amount: Number(act.amount), category: act.category || 'Чат', date: TODAY_STR, note: act.note || '' });
+                                    if (act.type === 'expense') state.emergencyFund = Number(((state.emergencyFund || 0) + Number(act.amount) * 0.01).toFixed(2));
                                 } else if (act.op === 'set_balances') {
                                     if (typeof act.fund === 'number') state.emergencyFund = Number(act.fund.toFixed(2));
-                                    if (typeof act.balance === 'number') {
-                                        state.transactions = [
-                                            { id: 'f' + Date.now(), type: 'income', amount: Number(act.balance), category: 'Счет', date: TODAY_STR, note: 'Синхронизация с Джейси' }
-                                        ];
-                                    }
+                                    if (typeof act.balance === 'number') state.transactions = [{ id: 'f' + Date.now(), type: 'income', amount: Number(act.balance), category: 'Счет', date: TODAY_STR, note: 'Синхронизация с Джейси' }];
                                 }
                                 saveState();
                                 if (typeof renderMainContent === 'function') renderMainContent();
-                            } catch (e) {
-                                console.error('Action parse error:', e);
-                            }
+                            } catch (e) {}
                             reply = reply.replace(/\[\[ACTION:\{.*?\}\]\]/g, '').trim();
                         }
                     } catch (err) {
-                        console.error('Gemini API error:', err);
                         reply = `⚠️ Ошибка API: ${err.message}`;
                     }
                 }
@@ -1831,18 +1910,12 @@
             state.chats[p].push({ role: 'ai', text: reply }); saveState(); renderChatPanel();
         }
 
-        // ============================================================
-        // SETTINGS, PERSONA LORE EDITOR & JSON BACKUP
-        // ============================================================
+        // SETTINGS & BACKUP
         function loadLoreEditor() {
             const p = document.getElementById('lore-persona-select').value;
             document.getElementById('lore-prompt-input').value = (state.lorePrompts && state.lorePrompts[p]) || DEFAULT_LORE[p] || '';
         }
-        function openSettingsModal() {
-            document.getElementById('api-key-input').value = state.apiKey || '';
-            loadLoreEditor();
-            const m = document.getElementById('settings-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-        }
+        function openSettingsModal() { document.getElementById('api-key-input').value = state.apiKey || ''; loadLoreEditor(); const m = document.getElementById('settings-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
         function closeSettingsModal() { const m = document.getElementById('settings-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
         function saveApiSettings() {
             state.apiKey = document.getElementById('api-key-input').value.trim();
@@ -1858,9 +1931,7 @@
         }
         function resetAllData() { localStorage.removeItem('digitalHQ_v12'); state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); renderNav(); renderMainContent(); renderChatPanel(); closeSettingsModal(); }
 
-        // ============================================================
         // INIT
-        // ============================================================
         document.documentElement.setAttribute('data-theme', state.theme || 'old-money');
         document.getElementById('header-date').textContent = TODAY.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' • V12';
         renderNav();
