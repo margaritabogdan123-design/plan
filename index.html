@@ -1821,7 +1821,7 @@
                         body: JSON.stringify({
                             systemInstruction: { parts: [{ text: systemPrompt }] },
                             contents: [{ parts: [{ text: userNote }, { inlineData: { mimeType: file.type || 'image/jpeg', data: base64Data } }] }],
-                            generationConfig: { maxOutputTokens: 1024, temperature: 0.7 }
+                            generationConfig: { maxOutputTokens: 4096, temperature: 0.7 }
                         })
                     });
                     const data = await res.json();
@@ -1880,7 +1880,7 @@
                             body: JSON.stringify({
                                 systemInstruction: { parts: [{ text: systemPrompt }] },
                                 contents: history,
-                                generationConfig: { maxOutputTokens: 1024, temperature: 0.7 }
+                                generationConfig: { maxOutputTokens: 4096, temperature: 0.7 }
                             })
                         });
                         const data = await res.json();
